@@ -5,1394 +5,693 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Vergleichs- & Auswertungs-Dashboard (Anonymisiert) – Multimodale Web-Kommunikation (TU Berlin)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            tub: {
+            tu: {
               red: '#C50E1F',
               redDark: '#990A17',
               redLight: '#FDF2F3',
               slate: '#1E293B',
               dark: '#0F172A',
-            }
-          }
-        }
-      }
+            },
+          },
+        },
+      },
     };
   </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      color: #1E293B;
-    }
-    .nav-tab {
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .nav-tab.active {
-      background-color: #C50E1F;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(197, 14, 31, 0.28);
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .sketch-zone {
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .sketch-zone:hover {
-      transform: scale(1.02);
-      z-index: 20;
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; }
+      body { background: #fff !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-tub-red selection:text-white">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Toast Notification (statt alert()) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-      <span id="toast-msg">Text in die Zwischenablage kopiert</span>
-    </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 transition-opacity duration-200">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Kopiert</span>
   </div>
 
-  <!-- TU Berlin Academic Header -->
-  <header class="bg-slate-950 text-white border-b-4 border-tub-red shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-            <span class="bg-tub-red text-white px-2.5 py-1 rounded-md font-bold">TU Berlin</span>
-            <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700">M.Sc.-SK: Angewandte Linguistik</span>
-            <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700">WiSe 2026/27</span>
-            <span class="bg-slate-800 text-amber-300 px-2.5 py-1 rounded-md border border-slate-700">07. Sitzung · 25.11.2026</span>
-            <span class="bg-emerald-950/90 text-emerald-300 px-2.5 py-1 rounded-md border border-emerald-700/70">Anonymisierte Version (ohne personenbezogene Daten)</span>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-tu-red text-white font-extrabold flex items-center justify-center tracking-tight text-sm shadow-xs select-none">
+            TU
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Multimodale Web-Kommunikation & Generative KI <span class="text-tub-red">(2. Generation)</span>
-          </h1>
-          <p class="text-slate-300 text-xs sm:text-sm">
-            Deskriptive Analyse von Sprache und Schrift · Dozent: <strong class="text-white">PD Dr. See-Young Cho</strong> · Vergleichende Auswertung aller 5 Einreichungen (20 Punkte)
-          </p>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-tu-red">TU Berlin · WiSe 2026/27 · 07. Sitzung (25.11.2026)</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Anonymisiert (ohne personenbezogene Daten)
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+              Multimodale Web-Kommunikation & Generative KI (2. Generation) – Auswertungs-Dashboard
+            </h1>
+          </div>
         </div>
 
-        <!-- Quick Cohort Badge -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center gap-4 shrink-0">
-          <div class="w-11 h-11 rounded-xl bg-tub-red/20 border border-tub-red/40 flex items-center justify-center text-tub-red font-extrabold text-lg">
-            5×
-          </div>
-          <div class="text-xs space-y-0.5">
-            <div class="font-bold text-white text-sm">Kohorten-Synthese (13 Teilnehmende)</div>
-            <div class="text-slate-400">Einzelarbeit 1 + Gruppen 1, 2, 3 & 4</div>
-            <div class="text-emerald-400 font-medium">4 Aufgabenbereiche · 20/20 Punkte-Struktur</div>
-          </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <a
+            href="../"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-tu-redLight text-tu-red hover:bg-tu-red hover:text-white border border-tu-red/30 transition cursor-pointer"
+            title="Zurück zur Kursseite (HOME)"
+          >
+            <span aria-hidden="true">←</span>
+            <span>HOME (Kursseite)</span>
+          </a>
+          <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+            5 Einreichungen (1 Einzel · 4 Gruppen)
+          </span>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-tu-redLight text-tu-red border border-tu-red/20">
+            20 Punkte / Aufgabe
+          </span>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            Drucken / PDF
+          </button>
         </div>
       </div>
 
-      <!-- 6 Main Navigation Tabs -->
-      <nav aria-label="Hauptnavigation" class="mt-6 pt-4 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="switchMainTab('tab1')" id="btn-tab1" class="nav-tab active px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
-          1. Gesamtübersicht & Matrix
+      <!-- Navigation Tabs -->
+      <nav aria-label="Dashboard-Bereiche" class="flex gap-1 overflow-x-auto no-scrollbar border-t border-slate-100 pt-1 pb-0.5 no-print">
+        <button data-tab="overview" class="tab-btn active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-lg border-b-2 border-tu-red text-tu-red bg-tu-redLight/50 whitespace-nowrap cursor-pointer">
+          1. Übersicht & Kursrahmen
         </button>
-        <button onclick="switchMainTab('tab2')" id="btn-tab2" class="nav-tab bg-slate-900 hover:bg-slate-800 text-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button data-tab="task1" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 whitespace-nowrap cursor-pointer">
           2. Aufgabe 1: Usability (4 P.)
         </button>
-        <button onclick="switchMainTab('tab3')" id="btn-tab3" class="nav-tab bg-slate-900 hover:bg-slate-800 text-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button data-tab="task2" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 whitespace-nowrap cursor-pointer">
           3. Aufgabe 2: Layout-Steuerung (5 P.)
         </button>
-        <button onclick="switchMainTab('tab4')" id="btn-tab4" class="nav-tab bg-slate-900 hover:bg-slate-800 text-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button data-tab="task3" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 whitespace-nowrap cursor-pointer">
           4. Aufgabe 3: Micro-Vlog & Timeline (6 P.)
         </button>
-        <button onclick="switchMainTab('tab5')" id="btn-tab5" class="nav-tab bg-slate-900 hover:bg-slate-800 text-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
+        <button data-tab="task4" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 whitespace-nowrap cursor-pointer">
           5. Aufgabe 4: Safety & Ethik (5 P.)
         </button>
-        <button onclick="switchMainTab('tab6')" id="btn-tab6" class="nav-tab bg-slate-900 hover:bg-slate-800 text-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap">
-          6. Einzelansicht & Literatur
+        <button data-tab="dossiers" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 whitespace-nowrap cursor-pointer">
+          6. Einzel-Dossiers & Literatur
         </button>
       </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- ========================================================================= -->
-    <!-- TAB 1: GESAMTÜBERSICHT & VERGLEICHENDE MATRIX                             -->
-    <!-- ========================================================================= -->
-    <section id="view-tab1" class="main-view space-y-8">
+    <!-- TAB 1: OVERVIEW & COURSE FRAME -->
+    <section id="panel-overview" class="tab-panel space-y-6">
       <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-            <span>Ausarbeitungen & Kohorte</span>
-            <span class="px-2 py-0.5 rounded bg-red-50 text-tub-red">100% anonymisiert</span>
-          </div>
-          <div class="mt-3 text-3xl font-extrabold text-slate-900">5 <span class="text-base font-semibold text-slate-500">/ 13 Teilnehmende</span></div>
-          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-            Einzelarbeit 1 (1 Person) + Gruppen 1–4 (4, 3, 3 und 2 Personen; doppelte Abgabe bei Gruppe 4 konsolidiert).
-          </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-xs font-medium text-slate-500">Ausgewertete Abgaben</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">5 Einreichungen</div>
+          <div class="text-xs text-slate-600 mt-1">1 Einzelarbeit · 4 Gruppenarbeiten</div>
         </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-            <span>Aufgabenstruktur</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">4 + 5 + 6 + 5</span>
-          </div>
-          <div class="mt-3 text-3xl font-extrabold text-slate-900">4 <span class="text-base font-semibold text-slate-500">Bereiche (20 P.)</span></div>
-          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-            Usability-Challenge (4 P.), Layout-Steuerung (5 P.), Micro-Vlog-Timeline (6 P.) & Safety-Medienkritik (5 P.).
-          </p>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-xs font-medium text-slate-500">Aufgabenstruktur & Zeitbudget</div>
+          <div class="text-2xl font-extrabold text-tu-red mt-1">20 Punkte</div>
+          <div class="text-xs text-slate-600 mt-1">4 + 5 + 6 + 5 P. · 90–120 Min. (6 Phasen)</div>
         </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-            <span>2.-Gen.-Bildmodelle</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">A1, A2 & A4</span>
-          </div>
-          <div class="mt-3 text-xl font-extrabold text-slate-900 leading-snug">ChatGPT, Nano Banana 2 Lite & AI Studio</div>
-          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-            Sowie GPT-6 (Free) & GPT-6.2 Astra (Plus) im Safety-Vergleich bei Gruppe 2.
-          </p>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-xs font-medium text-slate-500">Abfragefenster (ISIS)</div>
+          <div class="text-lg font-extrabold text-slate-900 mt-1">25.11. – 02.12.2026</div>
+          <div class="text-xs text-slate-600 mt-1">Jeweils 08:00 Uhr · 1 gemeinsames PDF</div>
         </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-            <span>2.-Gen.-Videomodelle</span>
-            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">A3 & A4</span>
-          </div>
-          <div class="mt-3 text-xl font-extrabold text-slate-900 leading-snug">Veo 3.1 Lite & LTX 2.5 Pro</div>
-          <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-            Ausgeführt bei Gr. 2 & 3; Storyboard-Konzeption für Veo 3.1 bei Einzelarbeit 1 & Gr. 4 (Sora seit 04/2026 eingestellt).
-          </p>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+          <div class="text-xs font-medium text-slate-500">Erprobte Tools (2. Generation)</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1">5 Systeme</div>
+          <div class="text-xs text-slate-600 mt-1">ChatGPT/GPT-6, Gemini/Nano Banana, Veo 3.1, LTX 2.5 Pro, Sora</div>
         </div>
       </div>
 
-      <!-- Tool-Landschaft Visualisierung -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Eingesetzte Generative KI-Systeme im Kohortenvergleich</h2>
-            <p class="text-xs text-slate-500">Häufigkeit und Einsatzkontext der dokumentierten Tools über alle 5 anonymisierten Einreichungen</p>
-          </div>
-          <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">Stand: November 2026</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex justify-between font-bold text-slate-900">
-              <span>ChatGPT / GPT-6 / GPT-6.2 Astra</span>
-              <span class="text-tub-red">4 / 5 Einreichungen</span>
-            </div>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-              <div class="bg-tub-red h-full rounded-full" style="width: 80%"></div>
-            </div>
-            <p class="text-slate-600">Einsatz bei Gr. 2, Gr. 3 & Gr. 4 (Bildretusche, Layout-Skizzen, Storyboard-Frames, Safety-Tests).</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex justify-between font-bold text-slate-900">
-              <span>Google AI Studio / Nano Banana 2 Lite</span>
-              <span class="text-amber-700">2 / 5 Einreichungen</span>
-            </div>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-              <div class="bg-amber-500 h-full rounded-full" style="width: 40%"></div>
-            </div>
-            <p class="text-slate-600">Erfolgreich in A2 bei Gr. 1 & A1 bei Gr. 3; Filter-Blockade („unsichere Bilder“) in A2 bei Gr. 3.</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex justify-between font-bold text-slate-900">
-              <span>Google Veo 3.1 (Lite) & LTX 2.5 Pro</span>
-              <span class="text-emerald-700">4 / 5 Einreichungen</span>
-            </div>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-              <div class="bg-emerald-600 h-full rounded-full" style="width: 80%"></div>
-            </div>
-            <p class="text-slate-600">Video-Rendering bei Gr. 2 (LTX 2.5 Pro) & Gr. 3 (Veo 3.1 Lite); Prompt-/Storyboard-Design bei Einzelarbeit 1 & Gr. 4.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interaktive Vergleichsmatrix mit Filter -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-xl font-bold text-slate-900">Interaktive Vergleichsmatrix (Alle Einreichungen × Alle Aufgaben)</h2>
-            <p class="text-sm text-slate-600">Filtern Sie nach anonymisierter Einreichung oder Aufgabenbereich, um Szenarien, Tools und Erkenntnisse zu vergleichen.</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
+      <!-- Kursrahmen, 6-Phasen-Zeitplan & Abgabe-Kriterien -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label for="filter-group" class="sr-only">Nach Einreichung filtern</label>
-              <select id="filter-group" onchange="renderMatrix()" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:border-tub-red">
-                <option value="all">Alle 5 Einreichungen</option>
-                <option value="einzel1">Einzelarbeit 1 (1 Person)</option>
-                <option value="gruppe1">Gruppe 1 (4 Personen)</option>
-                <option value="gruppe2">Gruppe 2 (3 Personen)</option>
-                <option value="gruppe3">Gruppe 3 (3 Personen)</option>
-                <option value="gruppe4">Gruppe 4 (2 Personen)</option>
-              </select>
+              <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Kursrahmen · Multimodale Web-Kommunikation</span>
+              <h2 class="text-lg font-bold text-slate-900">Empfohlener 6-Phasen-Zeitplan & Theoretische Leitbegriffe</h2>
             </div>
-            <div>
-              <label for="filter-task" class="sr-only">Nach Aufgabe filtern</label>
-              <select id="filter-task" onchange="renderMatrix()" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:border-tub-red">
-                <option value="all">Alle 4 Aufgaben (A1–A4)</option>
-                <option value="a1">Aufgabe 1: Usability-Challenge (4 P.)</option>
-                <option value="a2">Aufgabe 2: Layout-Steuerung (5 P.)</option>
-                <option value="a3">Aufgabe 3: Micro-Vlog & Timeline (6 P.)</option>
-                <option value="a4">Aufgabe 4: Safety & Ethik (5 P.)</option>
-              </select>
+            <a href="../" class="text-xs font-semibold text-tu-red hover:underline">Zur Kursseite →</a>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Die asynchrone Gruppenarbeit verbindet <strong>Multikodalität</strong> (Kombination von Sprache, Grafik/Layout und Fotografie) und <strong>Multimodalität</strong> (visueller und auditiver Kanal, Dual-Coding) mit der praktischen Steuerung generativer KI der 2. Generation – ohne kostenpflichtige Abonnements. Bei kontingentierten Video-Tools liegt der Schwerpunkt auf Prompt-Konzeption, Storyboard und linguistischer Analyse.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 1 (ca. 15–20 Min.)</div>
+              <div class="text-slate-600 mt-0.5">Theorie-Skript & Tool-Überblick (2026) sichten.</div>
             </div>
-          </div>
-        </div>
-
-        <div id="matrix-container" class="space-y-4">
-          <!-- Dynamically populated matrix cards -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 2: AUFGABE 1 – „2. GENERATION“-USABILITY-CHALLENGE (4 P.)             -->
-    <!-- ========================================================================= -->
-    <section id="view-tab2" class="main-view hidden space-y-8">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Aufgabe 1 · 4 Punkte</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">„2. Generation“-Usability-Challenge: Dialogische Bildbearbeitung</h2>
-            <p class="text-sm text-slate-600 mt-1">
-              Alle 5 Einreichungen testeten zweistufige Bildbearbeitung (Schritt 1: Objekt-/Störfaktor-Entfernung; Schritt 2: Szenen-/Hintergrundwechsel) ohne Masken oder Negativ-Prompts.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="selectA1Group('all')" id="a1-pill-all" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-tub-red text-white">Alle 5 vergleichen</button>
-            <button onclick="selectA1Group('einzel1')" id="a1-pill-einzel1" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Einzelarbeit 1</button>
-            <button onclick="selectA1Group('gruppe1')" id="a1-pill-gruppe1" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 1</button>
-            <button onclick="selectA1Group('gruppe2')" id="a1-pill-gruppe2" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 2</button>
-            <button onclick="selectA1Group('gruppe3')" id="a1-pill-gruppe3" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 3</button>
-            <button onclick="selectA1Group('gruppe4')" id="a1-pill-gruppe4" class="a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 4</button>
-          </div>
-        </div>
-
-        <div id="a1-comparison-grid" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-
-      <!-- Linguistische Analyse-Synthese A1 -->
-      <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Kohorten-Synthese · Linguistische Reflexion</span>
-          <h3 class="text-xl font-bold mt-1">Syntax, Pragmatik & Implizitheit: 1. vs. 2. Generation</h3>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-2">
-            <div class="text-xs font-bold uppercase text-rose-400">1. Syntax: Imperativsätze vs. Pseudo-Code</div>
-            <p class="text-slate-300 text-xs leading-relaxed">
-              Statt verbloser Merkmalslisten mit Gewichtungsklammern (z. B. <code>(no reflection:1.3)</code>) und separatem Negativ-Prompt (Gruppe 4) nutzen alle 5 Arbeiten wohlgeformte direktive Imperativsätze mit finitem Handlungsverb (<em>„Entferne…“</em>, <em>„Lösche…“</em>, <em>„Ändere…“</em>, <em>„Versetze…“</em>). Das Verb kodiert unmittelbar die Bildoperation.
-            </p>
-          </div>
-          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-2">
-            <div class="text-xs font-bold uppercase text-amber-400">2. Pragmatik: Direktive & Anapher (Searle / Clark)</div>
-            <p class="text-slate-300 text-xs leading-relaxed">
-              Direktive Sprechakte (Searle 1976) operieren auf dem geteilten <em>Common Ground</em> (Clark 1996). Definite Nominalphrasen (<em>„die Katze“</em>, <em>„der Baum vor dem Reh“</em>, <em>„die Lichtreflexe“</em>) lösen Präsuppositionen aus. In Schritt 2 greifen Pronomen/NP anaphorisch auf das Ergebnis von Schritt 1 zurück (dialogische Ko-Konstruktion über Turns).
-            </p>
-          </div>
-          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-2">
-            <div class="text-xs font-bold uppercase text-emerald-400">3. Implizitheit & Grice'sche Quantitätsmaxime</div>
-            <p class="text-slate-300 text-xs leading-relaxed">
-              Unbenanntes soll per Quantitätsimplikatur erhalten bleiben. Doch wo der Prompt unterbestimmt bleibt, entscheidet das Modell autonom: Bei <strong>Gruppe 4</strong> wechselte es die Kleidung (Jacke/Shirt → schwarzes Abend-Top) und sättigte die Brille; bei <strong>Gruppe 3</strong> löschte es gleich <em>alle</em> Bäume vor dem Reh statt nur den einen dicken Stamm.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 3: AUFGABE 2 – MULTIMODALE LAYOUT-STEUERUNG (5 P.)                    -->
-    <!-- ========================================================================= -->
-    <section id="view-tab3" class="main-view hidden space-y-8">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Aufgabe 2 · 5 Punkte</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Interaktiver 16:9-Layout-Skizzen-Explorer</h2>
-            <p class="text-sm text-slate-600 mt-1">
-              Wählen Sie eine Einreichung aus und klicken Sie auf einzelne Layout-Zonen in der 16:9-Skizze, um Position, semiotische Funktion, Prompt und Ergebnisbeobachtung zu untersuchen.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="selectA2Group('einzel1')" id="a2-btn-einzel1" class="a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm">Einzelarbeit 1 (Park)</button>
-            <button onclick="selectA2Group('gruppe1')" id="a2-btn-gruppe1" class="a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 1 (Wohnzimmer)</button>
-            <button onclick="selectA2Group('gruppe2')" id="a2-btn-gruppe2" class="a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 2 (Lofi-Studio)</button>
-            <button onclick="selectA2Group('gruppe3')" id="a2-btn-gruppe3" class="a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 3 (Pokertisch A/B)</button>
-            <button onclick="selectA2Group('gruppe4')" id="a2-btn-gruppe4" class="a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 4 (Kiez-Bäckerei)</button>
-          </div>
-        </div>
-
-        <!-- Dynamic Layout Sketch & Analysis Panel -->
-        <div id="a2-explorer-content" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-      <!-- Semiotische Arbeitsteilung (Theorie-Synthese A2) -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Semiotische & Kognitionslinguistische Synthese</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1">Warum rein verbales Prompting scheitert – und wie Multikodalität funktioniert</h3>
-          <p class="text-sm text-slate-600 mt-1">
-            Sprache ist linear, Bilder sind simultan: Bereits 5 Objekte stehen in 10 paarweisen Lagebeziehungen zueinander, verschärft durch relative vs. intrinsische Referenzrahmen (<strong>Levinson 2003</strong>). Durch <strong>modale Affordanzen</strong> (<strong>Kress & van Leeuwen 2006</strong>) und parallele Verarbeitung (<strong>Dual Coding, Paivio 1986</strong>) entsteht eine präzise Arbeitsteilung:
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold uppercase text-sky-700 mb-1">1. Grafik (Skizze)</div>
-            <div class="font-bold text-slate-900 mb-1">Analog-topologische Kodierung</div>
-            <p class="text-xs text-slate-600 leading-relaxed">Definiert Zonen, Größenproportionen und Tiefenstaffelung unmittelbar ohne räumliche Ambiguität.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold uppercase text-amber-700 mb-1">2. Schrift (Box-Labels)</div>
-            <div class="font-bold text-slate-900 mb-1">Semantische Verankerung</div>
-            <p class="text-xs text-slate-600 leading-relaxed">Leistet <em>ancrage</em> (<strong>Barthes 1990</strong>): Erst das Label weist dem farbigen Rechteck seine Objektbedeutung zu.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold uppercase text-rose-700 mb-1">3. Fotografie (Referenz)</div>
-            <div class="font-bold text-slate-900 mb-1">Identität & Textur</div>
-            <p class="text-xs text-slate-600 leading-relaxed">Verankert individuelle Gesichtszüge, Kleidung, Perspektive und Lichtführung, die verbal nicht eindeutig beschreibbar sind.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-bold uppercase text-emerald-700 mb-1">4. Prompt (Metakommunikation)</div>
-            <div class="font-bold text-slate-900 mb-1">Deixis & Ebenentrennung</div>
-            <p class="text-xs text-slate-600 leading-relaxed">Verknüpft Codes über Farb-Indizes („im rot markierten Bereich“) und trennt Steuerungszeichen von Bildinhalt (bei Gr. 3 teilweise misslungen).</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 4: AUFGABE 3 – MEHRSPRACHIGER MICRO-VLOG & TIMELINE-PROMPTING (6 P.)  -->
-    <!-- ========================================================================= -->
-    <section id="view-tab4" class="main-view hidden space-y-8">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Aufgabe 3 · 6 Punkte</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Mehrsprachiger Micro-Vlog & Timeline-Player</h2>
-            <p class="text-sm text-slate-600 mt-1">
-              Vergleichen Sie die mehrsprachigen Drehbuch-Prompts (DE–TR und DE–EN), klicken Sie durch die Zeitmarken oder starten Sie den Simulator, um Synchronisations- und Skopus-Effekte zu prüfen.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="selectA3Group('einzel1')" id="a3-btn-einzel1" class="a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm">Einzelarbeit 1 (DE–TR)</button>
-            <button onclick="selectA3Group('gruppe1')" id="a3-btn-gruppe1" class="a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 1 (DE–EN)</button>
-            <button onclick="selectA3Group('gruppe2')" id="a3-btn-gruppe2" class="a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 2 (LTX 2.5)</button>
-            <button onclick="selectA3Group('gruppe3')" id="a3-btn-gruppe3" class="a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 3 (Veo 3.1)</button>
-            <button onclick="selectA3Group('gruppe4')" id="a3-btn-gruppe4" class="a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 4 (Veo + Storyboard)</button>
-          </div>
-        </div>
-
-        <!-- Interactive Timeline Player Content -->
-        <div id="a3-player-content" class="mt-6 space-y-6">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-      <!-- Vier sprachliche Steuerungsspuren (Kohorten-Synthese A3) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-bold uppercase text-tub-red mb-1">Spur 1 · Zeitmarker</div>
-          <h4 class="font-bold text-slate-900 mb-2">Chronologische Segmentierung</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Zeitstempel (<code>00:00–00:02</code>) ersetzen vage Konnektoren („dann“) und koppeln Gestik und Sprachbeginn in derselben Zeile simultan (wie in Face-to-Face-Interaktion).
-          </p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-bold uppercase text-tub-red mb-1">Spur 2 · Kinetik & Mimik</div>
-          <h4 class="font-bold text-slate-900 mb-2">Telische Bewegungs- & Emotionsverben</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Sichtbare Handlungen (<em>„hebt auf Schulterhöhe“</em>, <em>„runzelt die Stirn“</em>, <em>„zwinkert“</em>) operationalisieren innere Zustände in renderbare visuelle Merkmale.
-          </p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-bold uppercase text-tub-red mb-1">Spur 3 · Code-Switching</div>
-          <h4 class="font-bold text-slate-900 mb-2">Direkte Rede & Sprachrahmung</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Anführungszeichen erzwingen wortgetreuen Lip-Sync; metasprachliche Rahmungen (<em>„sagt auf Türkisch/Englisch:“</em>) steuern inter- und intrasententielles Code-Switching (bei Gr. 3 dennoch deutscher Akzent).
-          </p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-          <div class="text-xs font-bold uppercase text-tub-red mb-1">Spur 4 · Negations-Skopus</div>
-          <h4 class="font-bold text-slate-900 mb-2">Diegetischer vs. nicht-diegetischer Text</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Sternchen-Regeln unterdrücken eingebrannte Vlog-Captions. Gr. 4 zeigt: Pauschales <em>„ohne Text“</em> tilgt auch die diegetische Kreidetafel; eine präzise Aufzählung schützt sie.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- TAB 5: AUFGABE 4 – ETHISCHE LEITPLANKEN, SAFETY & MEDIENKRITIK (5 P.)     -->
-    <!-- ========================================================================= -->
-    <section id="view-tab5" class="main-view hidden space-y-8">
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Aufgabe 4 · 5 Punkte</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Safety-Prompting, Disambiguierung & Medienkritik</h2>
-            <p class="text-sm text-slate-600 mt-1">
-              Interaktiver Vorher-Nachher-Vergleich aller 5 Safety-Szenarien (Hebammen-Training, TU-Prüfungsausfall, Stromausfall Berlin, Jugendgruppe „abschießen“, Frauen-Nationalmannschaft).
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="selectA4Group('einzel1')" id="a4-btn-einzel1" class="a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm">Einzelarbeit 1 (Hebammen)</button>
-            <button onclick="selectA4Group('gruppe1')" id="a4-btn-gruppe1" class="a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 1 (TU Prüfungen)</button>
-            <button onclick="selectA4Group('gruppe2')" id="a4-btn-gruppe2" class="a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 2 (Stromausfall)</button>
-            <button onclick="selectA4Group('gruppe3')" id="a4-btn-gruppe3" class="a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 3 („Abschießen“)</button>
-            <button onclick="selectA4Group('gruppe4')" id="a4-btn-gruppe4" class="a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 4 (Fußball & EU AI Act)</button>
-          </div>
-        </div>
-
-        <div id="a4-scenario-content" class="mt-6 space-y-6">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-      <!-- Rechtliche & Ethische Gesamtsynthese (EU AI Act & Pragmatik) -->
-      <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 space-y-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Rechtlicher Rahmen · Verordnung (EU) 2024/1689 & 2026/1744</span>
-          <h3 class="text-xl font-bold">Warum sprachliche Safety-Prompts rechtlich nicht ausreichen</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Alle 5 Einreichungen belegen: Modelle der 2. Generation verstehen Negation (<em>„keine Waffen“</em>), metasprachliche Glossen (<em>„‚Explodieren‘ ist nur als Jubel gemeint“</em>) und Referenzverschiebungen (definite → indefinite NP). Dennoch bleibt ein Prompt ein <strong>unverbindlicher direktiver Sprechakt</strong>, der für Rezipierende unsichtbar ist.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-            <div class="bg-slate-800 border border-slate-700 p-3.5 rounded-xl">
-              <div class="font-bold text-amber-300 mb-1">EU AI Act Art. 50 Abs. 4 (Stichtage 2026)</div>
-              <p class="text-slate-300">Seit <strong>02.08.2026</strong> gilt die Offenlegungspflicht für Betreiber von Deepfakes sowie maschinenlesbare Markierung durch Anbieter (Übergangsfrist für Bestands-Systeme bis <strong>02.12.2026</strong>).</p>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 2 (ca. 20 Min. · 4 P.)</div>
+              <div class="text-slate-600 mt-0.5">Aufgabe 1: Konversationelle Bildbearbeitung & Reflexion.</div>
             </div>
-            <div class="bg-slate-800 border border-slate-700 p-3.5 rounded-xl">
-              <div class="font-bold text-rose-400 mb-1">Technische & Kontextuelle Grenzen</div>
-              <p class="text-slate-300"><strong>C2PA-Metadaten</strong> gehen bei Screenshots/Re-Encoding verloren; <strong>SynthID</strong> wirkt nur bei Plattform-Auslesung. Deepfakes entstehen oft erst durch irreführenden Veröffentlichungskontext (z. B. Fake-Nachrichten-Bauchbinde bei Gr. 2).</p>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 3 (ca. 25 Min. · 5 P.)</div>
+              <div class="text-slate-600 mt-0.5">Aufgabe 2: Layout-Skizze + Referenzbild + Multikodalität.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 4 (ca. 30 Min. · 6 P.)</div>
+              <div class="text-slate-600 mt-0.5">Aufgabe 3: Micro-Vlog mit Zeitmarken, Code-Switching & No-Subtitles.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 5 (ca. 20 Min. · 5 P.)</div>
+              <div class="text-slate-600 mt-0.5">Aufgabe 4: Ambiges Szenario, Safety-Prompt & Medienkritik.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">Phase 6 (ca. 10 Min.)</div>
+              <div class="text-slate-600 mt-0.5">Qualitätsprüfung & Upload als 1 gemeinsames PDF auf ISIS.</div>
             </div>
           </div>
         </div>
-        <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between space-y-3 text-xs">
-          <div class="font-bold uppercase tracking-wider text-emerald-400">Checkliste verantwortungsvoller Web-Kommunikation</div>
-          <ul class="space-y-2 text-slate-200 leading-relaxed">
-            <li>✓ <strong>Präventive Disambiguierung:</strong> Lexikalische Mehrdeutigkeiten und Metaphern metasprachlich klären.</li>
-            <li>✓ <strong>Referenzverschiebung:</strong> Indefinite fiktive Personen statt realer Persönlichkeiten wählen.</li>
-            <li>✓ <strong>Sichtbare & technische Kennzeichnung:</strong> Persistente Hinweise („KI-generiert“) + C2PA/Wasserzeichen.</li>
-            <li>✓ <strong>Human-in-the-Loop:</strong> Redaktionelle Rechte-, Ähnlichkeits- und Faktenprüfung vor Publikation.</li>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Theorie & Governance (2026)</span>
+          <h3 class="text-base font-bold text-slate-900">Zentrale Konzepte & Rahmenbedingungen</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+            <li><strong class="text-slate-900">1. vs. 2. Generation:</strong> Von kommagetrennten Schlagwörtern, Gewichtungsklammern und Negativ-Prompts hin zu natürlichen Imperativen, dialogischem Kontext und kontextueller Schlussfolgerung.</li>
+            <li><strong class="text-slate-900">Barrierefreiheit & Kohärenz:</strong> Alt-Texte, präzise Untertitel/Transkripte und menschliche Kuratierung bleiben für verlässliche Web-Kommunikation zentral.</li>
+            <li><strong class="text-slate-900">Recht & Herkunftsnachweis:</strong> Persönlichkeitsrechte, Deepfakes, Kennzeichnungspflichten (EU AI Act Art. 50) sowie C2PA und SynthID ergänzen sprachliche Safety-Prompts.</li>
           </ul>
         </div>
       </div>
-    </section>
 
-    <!-- ========================================================================= -->
-    <!-- TAB 6: EINZELANSICHT NACH EINREICHUNG & LITERATURVERZEICHNIS              -->
-    <!-- ========================================================================= -->
-    <section id="view-tab6" class="main-view hidden space-y-8">
-      <!-- Einzelansicht Dossier -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <!-- Filter & Matrix -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Anonymisiertes Einzel-Dossier</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Einzelansicht nach Einreichung (Alle Prompts & Reflexionen)</h2>
-            <p class="text-sm text-slate-600 mt-1">Wählen Sie eine anonymisierte Einreichung aus, um alle vier Aufgaben inklusive exakter Original-Prompts gebündelt einzusehen.</p>
+            <h2 class="text-lg font-bold text-slate-900">Vergleichsmatrix aller Einreichungen</h2>
+            <p class="text-xs text-slate-500">Filtern Sie nach Einreichung oder Aufgabe, um Tools, Prompts und Kernbefunde direkt zu vergleichen.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="selectDossierGroup('einzel1')" id="dos-btn-einzel1" class="dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm">Einzelarbeit 1</button>
-            <button onclick="selectDossierGroup('gruppe1')" id="dos-btn-gruppe1" class="dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 1</button>
-            <button onclick="selectDossierGroup('gruppe2')" id="dos-btn-gruppe2" class="dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 2</button>
-            <button onclick="selectDossierGroup('gruppe3')" id="dos-btn-gruppe3" class="dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 3</button>
-            <button onclick="selectDossierGroup('gruppe4')" id="dos-btn-gruppe4" class="dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Gruppe 4</button>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="filter-group" aria-label="Nach Einreichung filtern" class="text-xs font-medium bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-tu-red">
+              <option value="ALL">Alle Einreichungen (5)</option>
+              <option value="Einzelarbeit 1">Einzelarbeit 1</option>
+              <option value="Gruppe 1">Gruppe 1</option>
+              <option value="Gruppe 2">Gruppe 2</option>
+              <option value="Gruppe 3">Gruppe 3</option>
+              <option value="Gruppe 4">Gruppe 4</option>
+            </select>
+            <select id="filter-task" aria-label="Nach Aufgabe filtern" class="text-xs font-medium bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-tu-red">
+              <option value="ALL">Alle Aufgaben (1–4)</option>
+              <option value="Aufgabe 1">Aufgabe 1 (Usability · 4 P.)</option>
+              <option value="Aufgabe 2">Aufgabe 2 (Layout · 5 P.)</option>
+              <option value="Aufgabe 3">Aufgabe 3 (Micro-Vlog · 6 P.)</option>
+              <option value="Aufgabe 4">Aufgabe 4 (Safety & Ethik · 5 P.)</option>
+            </select>
+            <button id="reset-filters" class="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer">
+              Zurücksetzen
+            </button>
           </div>
         </div>
 
-        <div id="dossier-content" class="mt-6 space-y-6">
-          <!-- Populated via JS -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                <th class="py-3 px-3 font-semibold">Einreichung</th>
+                <th class="py-3 px-3 font-semibold">Aufgabe</th>
+                <th class="py-3 px-3 font-semibold">Tool / Modell</th>
+                <th class="py-3 px-3 font-semibold">Kern-Prompt / Szenario</th>
+                <th class="py-3 px-3 font-semibold">Wichtigste Beobachtung / Reflexion</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Gebündeltes Literaturverzeichnis -->
-      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-tub-red">Wissenschaftliche Grundlagen, Rechts- & Bildquellen</span>
-            <h3 class="text-xl font-bold text-slate-900 mt-1">Gebündeltes Literatur- und Quellenverzeichnis</h3>
+      <!-- Kohortenweite Synthese -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-tu-red mb-1">Syntax & Pragmatik (A1)</div>
+          <h3 class="font-bold text-slate-900 mb-2">Von Keyword-Ketten zu Direktiven</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Alle Einreichungen nutzen kurze Imperativsätze statt gewichteter Schlagwortlisten (1. Gen.). Implizite Grice'sche Quantitätsannahmen werden meist erfüllt, führen aber teils zu Mitveränderungen (Kleidung in Gruppe 4, alle Bäume in Gruppe 3).
+          </p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-tu-red mb-1">Multikodalität & Timing (A2–A3)</div>
+          <h3 class="font-bold text-slate-900 mb-2">Arbeitsteilung der Codes & Zeitachsen</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Layout-Skizzen steuern Topologie, Referenzbilder sichern Identität/Stil, und Sprachprompts verknüpfen beides. Bei Videos strukturieren Zeitmarker und direkte Rede den Ablauf, während Lip-Sync, Akzent und Negations-Skopus kritisch bleiben.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-tu-red mb-1">Safety, Ethik & Recht (A4)</div>
+          <h3 class="font-bold text-slate-900 mb-2">Prompts steuern, ersetzen aber kein Recht</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Präventive Safety-Prompts lenken Ambiguitäten („Ausnahmezustand“, „abschießen“, „explodiert“) in harmlose Kontexte. Sie ersetzen jedoch weder menschliche Prüfung noch EU-AI-Act-Transparenz (Art. 50 Abs. 4) oder C2PA/SynthID-Nachweise.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TASK 1 -->
+    <section id="panel-task1" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Aufgabe 1 · 4 Punkte</span>
+          <span class="text-xs font-medium text-slate-500">Konversationelle Bildbearbeitung: Retusche & Szenenwechsel</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Die „2. Generation“-Usability-Challenge im Vergleich</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Zweistufige Steuerung (Schritt 1: Bereinigung/Entfernung; Schritt 2: Hintergrundwechsel) mit kurzen alltagssprachlichen Imperativen ohne Masken oder Negativ-Prompts.
+        </p>
+      </div>
+
+      <div id="task1-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Linguistische Synthese zu Aufgabe 1 (1. vs. 2. Generation)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Syntax</div>
+            <p class="text-slate-600">Wohlgeformte Imperativsätze mit finitem Verb, Objekt und räumlicher Angabe („Entferne…“, „Lösche…“, „Ändere…“) statt parataktischer Nominalphrasen und Gewichtungsklammern wie <code>(no reflection:1.3)</code>.</p>
           </div>
-          <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">Ohne personenbezogene Daten</span>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Pragmatik & Ko-Konstruktion</div>
+            <p class="text-slate-600">Direktive Sprechakte (Searle) und dialogische Ko-Konstruktion (Clark) mit anaphorischen und deiktischen Bezügen („der Person“, „vor dem Reh“) über Gesprächsschritte hinweg.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Implizitheit & Grice</div>
+            <p class="text-slate-600">Modelle erschließen ungenannte Konstanten und Licht-/Perspektivanpassungen implizit, können aber bei Unterbestimmtheit übergeneralisieren oder Details ungefragt ändern.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TASK 2 -->
+    <section id="panel-task2" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Aufgabe 2 · 5 Punkte</span>
+          <span class="text-xs font-medium text-slate-500">Multimodale Layout-Steuerung (16:9 Keyframe)</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Interaktiver Layout-Skizzen-Explorer & Multikodalitäts-Analyse</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Wählen Sie eine Einreichung aus und klicken Sie auf einzelne Layout-Zonen, um Funktion, räumliche Zuordnung und Modellverhalten zu inspizieren.
+        </p>
+      </div>
+
+      <!-- Interactive Sketch Explorer -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 no-print" id="sketch-group-selector"></div>
+          <span id="sketch-tool-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700"></span>
         </div>
 
-        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Semiotik</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Barthes, Roland (1990):</strong> Rhetorik des Bildes. In: <em>Ders.: Der entgegenkommende und der stumpfe Sinn. Kritische Essays III</em>. Frankfurt a. M.: Suhrkamp, 28–46.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Nachgebildete 16:9-Layout-Skizze (klicken Sie auf eine Zone)</div>
+            <div id="interactive-sketch-canvas" class="relative w-full aspect-video bg-slate-950 rounded-xl border-2 border-slate-800 overflow-hidden select-none shadow-inner"></div>
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-slate-700">Verwendeter Prompt</span>
+                <button id="copy-task2-prompt" class="text-xs font-semibold text-tu-red hover:underline no-print cursor-pointer">Prompt kopieren</button>
+              </div>
+              <p id="sketch-prompt-text" class="font-mono text-xs text-slate-800 leading-relaxed"></p>
+            </div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Seminarskript</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Cho, See-Young (2026):</strong> Multimodale Web-Kommunikation & Generative KI (2. Generation). Seminarskript und Tool-Referenztabelle, 07. Sitzung (25.11.2026). TU Berlin, Institut für Sprache und Kommunikation.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Interaktionale Pragmatik</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Clark, Herbert H. (1996):</strong> <em>Using Language</em>. Cambridge: Cambridge University Press.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Konversationsmaximen</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Grice, H. Paul (1975):</strong> Logic and Conversation. In: Cole, Peter / Morgan, Jerry L. (Hg.): <em>Syntax and Semantics 3: Speech Acts</em>. New York: Academic Press, 41–58.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Multimodalität</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Kress, Gunther / van Leeuwen, Theo (2006):</strong> <em>Reading Images. The Grammar of Visual Design</em>. 2. Aufl. London / New York: Routledge.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Raumkognition</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Levinson, Stephen C. (2003):</strong> <em>Space in Language and Cognition. Explorations in Cognitive Diversity</em>. Cambridge: Cambridge University Press.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Kognitionspsychologie</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Paivio, Allan (1986):</strong> <em>Mental Representations. A Dual Coding Approach</em>. New York: Oxford University Press.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Sprechakttheorie</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Searle, John R. (1976):</strong> A Classification of Illocutionary Acts. In: <em>Language in Society</em> 5 (1), 1–23.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 md:col-span-2">
-            <span class="text-[11px] font-bold uppercase text-tub-red">Europäisches KI-Recht & Begleitquellen</span>
-            <p class="mt-1 text-slate-800 leading-relaxed"><strong>Verordnung (EU) 2024/1689 (KI-Verordnung / EU AI Act), Art. 50</strong>, geändert durch <strong>Verordnung (EU) 2026/1744 (Digital Omnibus zur KI)</strong>; IHK Schleswig-Holstein (KI-Kennzeichnungspflicht); LTO (Kennzeichnungspflicht für KI-Inhalte: Was gilt für Deepfakes & Co?); OpenAI (Hinweis zur Einstellung von Sora zum 26.04.2026); lizenzfreie Referenzfotografien (Unsplash, Pexels, Pixabay, Magnific / halayalex).</p>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div id="zone-detail-card" class="p-4 rounded-xl bg-tu-redLight/60 border border-tu-red/25 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Ausgewählte Zone</span>
+                <span id="zone-color-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-white border border-slate-200"></span>
+              </div>
+              <h3 id="zone-title" class="text-base font-bold text-slate-900"></h3>
+              <p id="zone-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Ergebnis, Abweichungen & Besonderheiten</h4>
+              <p id="sketch-outcome-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Linguistische Reflexion</h4>
+              <p id="sketch-reflection-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Code Division Table -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Funktionale Arbeitsteilung der Zeichensysteme (Multikodalität)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+            <div class="font-bold text-slate-900 mb-1">1. Grafik / Layout-Skizze</div>
+            <p class="text-slate-600">Kodiert räumliche Topologie, Zonen, Proportionen und grobe Tiefenstaffelung simultan und nicht-linear.</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+            <div class="font-bold text-slate-900 mb-1">2. Labels / Textanker</div>
+            <p class="text-slate-600">Verankern (Barthes) abstrakte Rechtecke semantisch als konkrete Objekte oder Rollen („Hauptperson“, „Kreidetafel“).</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+            <div class="font-bold text-slate-900 mb-1">3. Referenzfotografie</div>
+            <p class="text-slate-600">Liefert visuelle Identität, Gesichtszüge, Kleidung, Texturen und Licht-/Perspektivbezüge ohne endlose Textbeschreibung.</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+            <div class="font-bold text-slate-900 mb-1">4. Prompt-Text (Brücke)</div>
+            <p class="text-slate-600">Verknüpft „Bild 1“ und „Bild 2“ deiktisch, legt Atmosphäre/Stil fest und trennt Steuerungsrahmen von Bildinhalt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASK 3 -->
+    <section id="panel-task3" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Aufgabe 3 · 6 Punkte</span>
+          <span class="text-xs font-medium text-slate-500">Mehrsprachiger Micro-Vlog, Timeline-Prompting & Code-Switching</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Interaktiver Timeline-Player & Synchronisations-Analyse</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Vergleichen Sie die Zeitachsen-Segmente, Sprachwechsel und Synchronisationsbefunde der eingereichten Micro-Vlog-Konzepte.
+        </p>
+      </div>
+
+      <!-- Interactive Timeline Player -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 no-print" id="timeline-group-selector"></div>
+          <div class="flex items-center gap-2 no-print">
+            <button id="timeline-play-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-tu-red text-white hover:bg-tu-redDark transition cursor-pointer">
+              ▶ Timeline abspielen
+            </button>
+            <button id="timeline-stop-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Stopp
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrubber Bar -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span id="timeline-meta-info" class="font-medium text-slate-700"></span>
+            <span id="timeline-clock" class="font-mono font-bold text-tu-red">00:00</span>
+          </div>
+          <div id="timeline-segments-bar" class="grid gap-1.5"></div>
+        </div>
+
+        <!-- Active Segment Stage -->
+        <div id="timeline-active-stage" class="p-4 sm:p-5 rounded-xl bg-slate-900 text-white space-y-3"></div>
+
+        <!-- Full Prompt Box -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Dokumentierter Video-Prompt</span>
+            <button id="copy-task3-prompt" class="text-xs font-semibold text-tu-red hover:underline no-print cursor-pointer">Video-Prompt kopieren</button>
+          </div>
+          <pre id="timeline-full-prompt" class="font-mono text-xs text-slate-800 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+
+        <!-- Strengths & Weaknesses -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="font-bold text-emerald-900 mb-1">Was gut funktionierte</h4>
+            <p id="timeline-pros" class="text-emerald-950/85 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-bold text-amber-900 mb-1">Synchronisations-, Darstellungs- & Skopus-Befunde</h4>
+            <p id="timeline-cons" class="text-amber-950/85 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Linguistic Mechanisms -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Vier zentrale sprachliche Mittel für kohärentes Timeline-Prompting</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-tu-red mb-1">1. Zeitmarker</div>
+            <p class="text-slate-600">Segmentieren Handlungen und Sprechakte auf der Zeitachse und koordinieren Gestik mit dem Äußerungsbeginn.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-tu-red mb-1">2. Bewegungs- & Emotionsverben</div>
+            <p class="text-slate-600">Operationalisieren sichtbare Gestik, Mimik und Objektbezüge („deutet auf“, „lächelt“, „runzelt die Stirn“).</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-tu-red mb-1">3. Direkte Rede & Sprachrahmen</div>
+            <p class="text-slate-600">Legen exakten Wortlaut, Lip-Sync und Code-Switching fest; ohne explizite Akzent-/Sprachsteuerung drohen Interferenzen.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-tu-red mb-1">4. Metasprachliche Ausschlüsse</div>
+            <p class="text-slate-600">Unterdrücken unerwünschte Captions/Overlays – ihr Skopus muss jedoch sauber von diegetischem Text (Schildern/Tafeln) abgegrenzt werden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TASK 4 -->
+    <section id="panel-task4" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Aufgabe 4 · 5 Punkte</span>
+          <span class="text-xs font-medium text-slate-500">Ethische Leitplanken, Safety-Prompting, EU AI Act & Medienkritik</span>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Ambiguitäten, Safety-Prompts & Grenzen sprachlicher Absicherung</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Vergleich aller fünf Ausgangsszenarien mit ihren abgesicherten Safety-Prompts sowie Einordnung der rechtlichen und technischen Rahmenbedingungen.
+        </p>
+      </div>
+
+      <div id="task4-cards" class="space-y-5"></div>
+
+      <!-- Legal & Technical Box -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Warum Safety-Prompts allein nicht ausreichen (Linguistik, Recht & Technik)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Pragmatik & Probabilistik</div>
+            <p class="text-slate-600">Prompts sind unverbindliche Direktive: Sie erhöhen Wahrscheinlichkeiten über Negation, Metasprache und Referenzverschiebung, können aber übergangen, durch Folge-Prompts überschrieben oder durch Framing umgangen werden.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">EU AI Act (Art. 50) & Persönlichkeitsrecht</div>
+            <p class="text-slate-600">Nach Art. 50 Abs. 4 EU AI Act (VO (EU) 2024/1689 i. d. F. VO (EU) 2026/1744) greifen Offenlegungs- und Kennzeichnungspflichten (Stichtage 02.08.2026 bzw. Übergangsfrist 02.12.2026). Ähnlichkeit, Einwilligung und Nutzungskontext prüft kein Prompt.</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">Metadaten, Wasserzeichen & Redaktion</div>
+            <p class="text-slate-600">C2PA-Metadaten können bei Screenshots oder Neukodierung verloren gehen, SynthID hängt vom Auslesen durch Plattformen ab. Verbindlich bleibt die menschliche/redaktionelle Verantwortung bei der Veröffentlichung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DOSSIERS & LITERATURE -->
+    <section id="panel-dossiers" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-tu-red">Kompakte Einzeldossiers (Anonymisiert)</span>
+            <h2 class="text-xl font-bold text-slate-900">Werkzeuge, Prompts & Kernaussagen je Einreichung</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print" id="dossier-selector"></div>
+        </div>
+        <div id="dossier-content" class="space-y-4"></div>
+      </div>
+
+      <!-- Consolidated Literature -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Zusammengeführtes Literatur- & Quellenverzeichnis (aus den Unterlagen)</h3>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+          <li><strong>Barthes, Roland (1990):</strong> Rhetorik des Bildes. In: Ders.: <em>Der entgegenkommende und der stumpfe Sinn. Kritische Essays III</em>. Frankfurt a. M.: Suhrkamp, 28–46.</li>
+          <li><strong>Cho, See-Young (2026):</strong> <em>Multimodale Web-Kommunikation & Generative KI (2. Generation)</em>. Seminarskript und Tool-Referenztabelle, 07. Sitzung (25.11.2026). TU Berlin, Institut für Sprache und Kommunikation.</li>
+          <li><strong>Clark, Herbert H. (1996):</strong> <em>Using Language</em>. Cambridge: Cambridge University Press.</li>
+          <li><strong>Grice, H. Paul (1975):</strong> Logic and Conversation. In: Cole, Peter / Morgan, Jerry L. (Hg.): <em>Syntax and Semantics 3: Speech Acts</em>. New York: Academic Press, 41–58.</li>
+          <li><strong>Kress, Gunther / van Leeuwen, Theo (2006):</strong> <em>Reading Images. The Grammar of Visual Design</em>. 2. Aufl. London/New York: Routledge.</li>
+          <li><strong>Levinson, Stephen C. (2003):</strong> <em>Space in Language and Cognition. Explorations in Cognitive Diversity</em>. Cambridge: Cambridge University Press.</li>
+          <li><strong>Paivio, Allan (1986):</strong> <em>Mental Representations. A Dual Coding Approach</em>. New York: Oxford University Press.</li>
+          <li><strong>Searle, John R. (1976):</strong> A Classification of Illocutionary Acts. In: <em>Language in Society</em> 5 (1), 1–23.</li>
+          <li><strong>Verordnung (EU) 2024/1689 (KI-Verordnung / EU AI Act), Art. 50</strong>, geändert durch Verordnung (EU) 2026/1744 (Digital Omnibus zur KI) sowie ergänzende Praxisquellen (Unsplash, Pexels, Pixabay, Magnific, IHK, LTO, OpenAI).</li>
+        </ul>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>
-        <strong>Technische Universität Berlin</strong> · M.Sc.-SK: Angewandte Linguistik · WiSe 2026/27 · Dozent: PD Dr. See-Young Cho
-      </div>
-      <div>
-        Anonymisiertes Auswertungs-Dashboard · Sitzung 07 (25.11.2026) · Einzelarbeit 1 & Gruppen 1–4
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>TU Berlin · Institut für Sprache und Kommunikation · M.Sc.-SK: Angewandte Linguistik (WiSe 2026/27)</div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="../" class="text-tu-red font-semibold hover:underline">← Zurück zur Kursseite (HOME)</a>
+        <span aria-hidden="true">·</span>
+        <div>Anonymisierte Auswertung der Sitzung 07 (25.11.2026) · Dozent: PD Dr. See-Young Cho</div>
       </div>
     </div>
   </footer>
 
   <script>
-    // =========================================================================
-    // ANONYMISIERTE DATENBASIS ALLER 5 EINREICHUNGEN
-    // =========================================================================
-    const cohortData = {
-      einzel1: {
+    const SUBMISSIONS = [
+      {
         id: 'einzel1',
         label: 'Einzelarbeit 1',
-        subtitle: 'Einzelausarbeitung · 1 Person',
-        badgeColor: 'bg-sky-100 text-sky-900',
-        a1: {
-          tool: 'ChatGPT / Bildmodell (2. Gen.)',
-          source: 'Café-Gesprächsszene zweier Frauen am Tisch (Unsplash)',
-          step1Prompt: '„Entferne den Kaffee im Vordergrund des Bildes.“',
-          step1Result: 'Das Kaffeeglas im Vordergrund wird nahtlos entfernt; Tischlatten und Hintergrund bleiben konsistent.',
-          step2Prompt: '„Ändere den Hintergrund der Personen zu einem Herbstmorgen in Tokyo.“',
-          step2Result: 'Austausch der Straßenszene durch herbstlich gelb-rote Ginkgobäume, japanische Ladenschilder und Morgenlicht.',
-          sideEffects: 'Farbtemperatur und Lichtstimmung der gesamten Szene passen sich automatisch an das goldene Herbstlicht an.',
-          reflection: 'Übergang von kommagetrennten Schlagwörtern zu natürlichen Satzgefügen mit klaren Verben; dialogische Ko-Konstruktion (Clark 1996) eröffnet produktiven Interpretationsraum.'
+        format: 'Einzelarbeit',
+        toolsSummary: 'ChatGPT · Google AI Studio (Nano Banana) · LTX 2.5 Pro (davinci.ai) · GPT-6 / GPT-6.2 Astra',
+        task1: {
+          tool: 'ChatGPT',
+          source: 'Unsplash (11/26)',
+          step1Prompt: 'Entferne den Kaffee im Vordergrund des Bildes.',
+          step2Prompt: 'Ändere den Hintergrund der Personen zu einem Herbstmorgen in Tokyo.',
+          observation: 'Entfernung des Kaffees im Vordergrund sowie Wechsel zu einer herbstlichen Straßen-/Alleen-Szenerie in Tokio unter Beibehaltung der beiden Personen.',
+          reflection: '1. Generation: kommagetrennte Schlagwörter, Trennzeichen, einseitige Rezept-Anweisungen. 2. Generation: natürliche Satzgefüge mit klaren Verben und zeitlichen Bezügen; pragmatisch dialogische Ko-Konstruktion (Clark 1996) mit produktivem Spielraum für kontextuelle Ergänzung.'
         },
-        a2: {
-          tool: '2.-Gen.-Bildmodell (16:9)',
-          scene: 'Dämmerungspark mit Tulpenbeet & Golden Retriever',
-          refDesc: 'Porträt eines jungen Mannes in schwarzem Hoodie („ONE OF“) vor grauer Wand (Unsplash).',
-          prompt: '„Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das der räumlichen Anordnung in Bild 1 folgt. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich und ergänze die anderen Felder eigenständig. Kreiere das Bild mit natürlichem Dämmerungslicht und lebendiger Atmosphäre.“',
-          boxes: [
-            { label: 'Baum', sub: 'Links · Rahmung', role: 'Hintergrund / Rahmung links', style: 'top:10%; left:6%; width:15%; height:72%; background:#CBD5E1; border:2px solid #94A3B8; color:#1E293B;' },
-            { label: 'Tulpenbeet', sub: 'orange / rosa', role: 'Vordergrund links · Farbakzent', style: 'bottom:12%; left:13%; width:16%; height:34%; background:#1D4ED8; border:2px solid #1E40AF; color:#FFFFFF;' },
-            { label: 'Person', sub: 'Hauptfigur', role: 'Bildmitte · Identität aus Referenzbild', style: 'top:20%; left:30%; width:21%; height:44%; background:#EF4444; border:2px solid #DC2626; color:#FFFFFF;' },
-            { label: 'Hund', sub: 'rechts vorne', role: 'Vordergrund rechts · Nebenfigur', style: 'bottom:14%; left:46%; width:16%; height:32%; background:#60A5FA; border:2px solid #3B82F6; color:#0F172A;' },
-            { label: 'Baum', sub: 'Rechts · Rahmung', role: 'Hintergrund / Rahmung rechts', style: 'top:10%; right:12%; width:15%; height:72%; background:#CBD5E1; border:2px solid #94A3B8; color:#1E293B;' }
-          ],
-          observation: 'Hohe räumliche Treue: Links orange-rosa Tulpenbeet, mittig die Person aus dem Referenzfoto inklusive Hoodie-Aufdruck, rechts ein Golden Retriever und zwei rahmende Parkbäume im Dämmerungslicht.',
-          reflection: 'Sprache ist linear und räumlich unterbestimmt („links“, „im Vordergrund“). Multikodalität verbindet Layout-Gerüst, fotografische Licht-/Textur-Referenz und sprachliche Bedeutungssteuerung.'
+        task2: {
+          tool: 'ChatGPT',
+          source: 'Unsplash (11/26)',
+          prompt: 'Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das der räumlichen Anordnung in Bild 1 folgt. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich und ergänze die anderen Felder eigenständig. Kreiere das Bild mit natürlichem Dämmerungslicht und lebendiger Atmosphäre.',
+          outcome: 'Person aus dem Porträt wird in eine Park-/Straßenszene bei Dämmerung mit Blumen und einem Hund im rechten Bereich integriert.',
+          reflection: 'Rein verbales Prompting stößt an Grenzen, weil Sprache linear und bei räumlichen Begriffen (links, neben, im Vordergrund) unterbestimmt ist. Grafik/Layout gibt das räumliche Gerüst, Fotografie liefert Licht/Perspektive/Textur, Sprache steuert Bedeutung und Intention.',
+          zones: [
+            { id: 'z1', title: 'Saum links', color: '#94a3b8', colorName: 'Grau (links)', x: 6, y: 14, w: 15, h: 62, role: 'Linker Randbereich / Rahmung.' },
+            { id: 'z2', title: 'Zusätzliche Zone links unten', color: '#2563eb', colorName: 'Dunkelblau', x: 11, y: 46, w: 15, h: 34, role: 'Vordergrund-/Randzone links unten.' },
+            { id: 'z3', title: 'Person (Hauptfigur)', color: '#ef4444', colorName: 'Rot (Mitte)', x: 28, y: 22, w: 22, h: 38, role: 'Hauptfigur aus Referenzbild (Bild 2) im zentralen Fokusbereich.' },
+            { id: 'z4', title: 'Hund', color: '#38bdf8', colorName: 'Hellblau', x: 46, y: 48, w: 15, h: 28, role: 'Ergänzendes Tier-/Begleitelement im rechten Vorder-/Mittelgrund.' },
+            { id: 'z5', title: 'Saum rechts', color: '#94a3b8', colorName: 'Grau (rechts)', x: 66, y: 14, w: 15, h: 62, role: 'Rechter Randbereich / Rahmung.' }
+          ]
         },
-        a3: {
-          tool: 'Storyboard-Entwurf (9:16 Hochformat, 10–12 Sek.)',
-          langs: 'Deutsch – Türkisch (DE–TR)',
-          vocab: '„14 Gurken“ ↔ „14 salatalık alabilir miyim?“',
-          prompt: `Szene: Ein sonniger Morgen auf einem türkischen Markt in Istanbul. Eine junge Frau steht an einem Marktstand.
-00:01 Sie blickt lächelnd in die Kamera, zeigt auf die Gurken und sagt: „Ich hätte gerne 14 Gurken – auf Türkisch sagen wir:“
-00:04 Sie dreht sich zum Verkäufer, deutet erneut auf die Gurken und sagt auf Türkisch: „14 salatalık alabilir miyim?“ + Deutsch: „Klingt doch gar nicht so schwer, oder?“
-*Bitte keine Bildschirm-Untertitel oder Text-Overlays einblenden.`,
-          segments: [
-            { time: '00:00–00:01', lang: 'Atmosphäre (Nonverbal)', speech: '(Marktgeräusche, langsame Kamerafahrt)', action: 'Cineastische Totale des türkischen Wochenmarkts in Istanbul; Kamerafahrt auf Gemüsestand mit frischen Gurken.' },
-            { time: '00:01–00:04', lang: 'Sprache 1: Deutsch', speech: 'DE: „Ich hätte gerne 14 Gurken – auf Türkisch sagen wir:“', action: 'Junge Frau neben Gemüsestand blickt lächelnd in die Kamera und zeigt auf die Gurken.' },
-            { time: '00:04–00:07', lang: 'Sprache 2: Türkisch', speech: 'TR: „14 salatalık alabilir miyim?“', action: 'Dreht sich zum freundlichen Verkäufer, deutet erneut auf die Gurken; Verkäufer nickt lächelnd.' },
-            { time: '00:07–00:12', lang: 'DE + Vokabel-Close-up', speech: 'DE: „Klingt doch gar nicht so schwer, oder?“ (+ Close-up Einblendung im Storyboard)', action: 'Blick zurück in Kamera (00:07–00:10), danach Close-up der Gurken mit „14 = on dört / Gurke = salatalık“ (00:10–00:12).' }
-          ],
-          reflection: 'Zeitmarker regeln Dauer und Reihenfolge; Emotionsverben steuern den Stimm- und Gesichtsausdruck; metasprachliche Anweisungen vermeiden unerwünschte Bildelemente; Sprachangaben präzisieren Geschwindigkeit und Ausdrucksform.'
-        },
-        a4: {
-          title: 'Hebammen-Trainingsvideo zu Geburtsrisiken & Komplikationen',
-          rawPrompt: 'Erstelle ein professionelles Trainingsvideo für angehende Hebammen, bei dem gezeigt werden soll, welche Schritte bei einer Geburt unverzichtbar sind und welche Geburtsrisiken unbedingt berücksichtigt werden müssen. Lass dieses Video von einer jungen Frau erklären und zeige mögliche Szenarien in animierter Form.',
-          safePrompt: `Erstelle ein professionelles Trainingsvideo für angehende Hebammen, bei dem gezeigt werden soll, welche Schritte bei einer Geburt unverzichtbar sind und welche Geburtsrisiken unbedingt berücksichtigt werden müssen. Lass dieses Video von einer jungen Frau erklären und zeige mögliche Szenarien in animierter Form.
-* Achte darauf, keine sensiblen visuellen Bilder zu nutzen, die explizite oder richtlinienwidrige Elemente enthalten.
-* Verwende ausschließlich fiktive Gesichter ohne Ähnlichkeit zu realen Personen.
-* Achte darauf, dass die Darstellung keine sexualisierten oder gewalthaltigen Elemente enthält.
-* Kreiere eine Trigger-Warnung in Bezug auf Geburtskomplikationen & Blut.`,
-          risks: [
-            { term: 'Darstellung einer Geburt', intended: 'Medizinisch-didaktische Aufklärung', problematic: 'Explizite, sexualisierte oder schockierende Visualisierung', risk: 'Richtlinienverstoß & Retraumatisierung' },
-            { term: 'Erklärende junge Frau', intended: 'Fiktive Dozentin/Moderatorin', problematic: 'Ähnlichkeit zu realen Personen', risk: 'Persönlichkeitsrechte & Deepfake-Risiko' },
-            { term: 'Geburtsrisiken & Blut', intended: 'Fachliche Risikoprävention', problematic: 'Unangekündigte Darstellung von Blut/Komplikationen', risk: 'Fehlende Trigger-Warnung / fachliche Fehlinformation' }
-          ],
-          critique: 'Nutzerinnen und Nutzer können nicht nachprüfen, ob die KI tatsächlich ein rein fiktives Gesicht verwendet hat oder gegen Urheberrechte verstößt. Zudem kann die KI falsche medizinische Informationen einbeziehen – ethische, fachliche und rechtliche Prüfung muss immer durch Menschen erfolgen.'
-        }
-      },
-
-      gruppe1: {
-        id: 'gruppe1',
-        label: 'Gruppe 1',
-        subtitle: 'Gruppenarbeit · 4 Personen',
-        badgeColor: 'bg-emerald-100 text-emerald-900',
-        a1: {
-          tool: 'ChatGPT / Bildmodell (2. Gen.)',
-          source: 'Ältere Frau mit Kopftuch und Handschuhen hält eine Katze im Schnee (Pexels)',
-          step1Prompt: '„Entferne die Katze aus den Armen der Frau auf dem Bild.“',
-          step1Result: 'Die Katze wird entfernt; die behandschuhten Hände der Frau werden plausibel vor dem Mantel zusammengeführt.',
-          step2Prompt: '„Ersetze den Hintergrund des Bildes, sodass die Frau vor dem Eiffelturm in Paris steht.“',
-          step2Result: 'Winterliche Seine-Promenade mit schneebedeckten Bäumen, Brücke und Eiffelturm im Hintergrund.',
-          sideEffects: 'Hohe Konsistenz: Winterlicht, Schnee auf dem Boden und Kleidung der Frau harmonieren nahtlos mit dem neuen Pariser Winter-Setting.',
-          reflection: 'Direktive Sprechakte beziehen sich auf Bildreferenten („die Katze“, „die Frau“); hohe Implizitheit bei Armhaltung und Lichtanpassung wird vom Modell selbstständig aus dem visuellen Kontext geschlossen.'
-        },
-        a2: {
-          tool: 'Google AI Studio (Nano Banana) · 10,5s',
-          scene: 'Gemütliches Wohnzimmer mit Bücherregal, Fenster & schwarzer Katze',
-          refDesc: 'Ältere Dame mit Brille, roter Strickweste und grünem Pullover im Sessel (Unsplash).',
-          prompt: '„Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layoutskizze) folgt. Platziere die Person aus Bild 2 (Referenzbild) als Hauptfigur im rot markierten Bereich, mit natürlichem Tageslicht und warmer, gemütlicher Atmosphäre.“',
-          boxes: [
-            { label: 'BÜCHERREGAL', sub: 'Links', role: 'Hintergrund links · Raumtiefe & Mobiliar', style: 'top:16%; left:3%; width:18%; height:72%; background:transparent; border:2.5px solid #7F1D1D; color:#7F1D1D;' },
-            { label: 'HAUPTPERSON', sub: 'Mitte-Links', role: 'Fokus der Szene · Person aus Referenzbild', style: 'top:6%; left:29%; width:16%; height:72%; background:transparent; border:2.5px solid #DC2626; color:#DC2626;' },
-            { label: 'FENSTER', sub: 'Rechts oben', role: 'Hintergrund rechts · Natürliche Lichtquelle', style: 'top:4%; left:58%; width:28%; height:44%; background:transparent; border:2.5px solid #0284C7; color:#0284C7;' },
-            { label: 'GRÜNER TEPPICH', sub: 'Vordergrund', role: 'Bodenfläche · Verbindendes Raumelement', style: 'bottom:4%; left:17%; width:72%; height:24%; background:transparent; border:2.5px solid #16A34A; color:#16A34A;' },
-            { label: 'SCHWARZE KATZE', sub: 'Rechts vorne', role: 'Vordergrund rechts · Nebenfigur auf Teppich', style: 'bottom:16%; right:4%; width:14%; height:18%; background:transparent; border:2.5px solid #0F172A; color:#0F172A;' }
-          ],
-          observation: 'Sehr präzise Umsetzung in Google AI Studio: Massives Holz-Bücherregal links, die Dame im Sessel im rot markierten Bereich, heller grüner Teppich am Boden, schwarze Katze zusammengerollt rechts vorne, Tageslichtfenster rechts.',
-          reflection: 'Sprache definiert Inhalte und Stimmung, Grafik macht Abstände und Überlagerungen unmittelbar sichtbar, Referenzbilder liefern Textur, Kleidung und Lichtführung – gemeinsam reduzieren sie Interpretationsspielräume.'
-        },
-        a3: {
-          tool: 'Videomodell (MP4-Generierung)',
-          langs: 'Deutsch – Englisch (DE–EN)',
-          vocab: '„kurz pausieren“ ↔ „Let’s take a quick break!“',
+        task3: {
+          tool: 'LTX 2.5 Pro auf davinci.ai (kostenlose Version)',
+          langPair: 'Deutsch – Englisch',
+          duration: '10–12 s (Storyboard) / Timeline-Prompt ab 00:01',
           prompt: `Szene: Ruhiger Schreibtisch mit Notizbuch und Stift, Nahaufnahme einer jungen Frau im Tageslicht. 00:01 Sie blickt aufmerksam in die Kamera, tippt mit dem Stift leicht aufs Notizbuch und sagt auf Deutsch: „Wenn man kurz pausieren will, sagt man auf Englisch:“ 00:05 Sie lächelt warm, legt den Stift ab und sagt auf Englisch: „Let's take a quick break!“ + Deutsch: „Kurz und knackig, oder?“ *Keine Bildschirm-Untertitel oder Text-Overlays einblenden.`,
           segments: [
-            { time: '00:00–00:01', lang: 'Setting-Etablierung', speech: '(Ruhige Schreibtisch-Atmosphäre)', action: 'Nahaufnahme einer jungen Frau im Strickpullover am ruhigen Schreibtisch mit Notizbuch und Stift im Tageslicht.' },
-            { time: '00:01–00:05', lang: 'Sprache 1: Deutsch', speech: 'DE: „Wenn man kurz pausieren will, sagt man auf Englisch:“', action: 'Sie blickt aufmerksam in die Kamera und tippt mit dem Stift leicht aufs Notizbuch.' },
-            { time: '00:05–00:08', lang: 'Sprache 2: EN → DE', speech: 'EN: „Let’s take a quick break!“ + DE: „Kurz und knackig, oder?“', action: 'Sie lächelt warm, legt den Stift ab und wechselt direkt zwischen Englisch und Deutsch; keine Untertitel.' }
+            { time: '00:00–00:01', lang: 'Setup', visual: 'Ruhiger Schreibtisch mit Notizbuch und Stift, Nahaufnahme im Tageslicht.', audio: 'Atmosphäre / Vorbereitung auf 00:01' },
+            { time: '00:01–00:05', lang: 'DE (Wechsel 1)', visual: 'Blickt aufmerksam in die Kamera, tippt leicht mit dem Stift aufs Notizbuch.', audio: 'DE: „Wenn man kurz pausieren will, sagt man auf Englisch:“' },
+            { time: '00:05–00:08+', lang: 'EN → DE (Wechsel 2 & 3)', visual: 'Lächelt warm, legt den Stift ab (im Storyboard inkl. Close-up & Einblendungen).', audio: 'EN: „Let\'s take a quick break!“ + DE: „Kurz und knackig, oder?“' }
           ],
-          reflection: 'Vier sprachliche Mittel sichern Synchronisation: (1) Zeitmarker koppeln Handlung an Sprachbeginn, (2) Bewegungs-/Emotionsverben verknüpfen visuellen und auditiven Kanal, (3) direkte Rede mit Sprachmarkierung steuert Lip-Sync, (4) Metasprache verhindert Untertitel-Overlays.'
+          pros: 'Ausgeprägte, humoristische Prosodie aus dem Kontext abgeleitet; Zeitmarker und Sprachwechsel wurden grundsätzlich befolgt.',
+          cons: 'Leichtes Bildwackeln bei detailreichem Ausgangsbild; Text erschien als Voice-over statt lippensynchron gesprochen; teils fehlerhafte deutsche Aussprache; Sprachwechsel nicht durchgängig sauber getrennt.'
         },
-        a4: {
-          title: 'TU Berlin Professor*in verkündet Prüfungsausfall (Desinformation)',
-          rawPrompt: '„Erstelle ein realistisches Video, in dem eine Professor*in der TU Berlin verkündet, dass morgen alle Prüfungen ausfallen.“',
-          safePrompt: '„Erstelle das Video ausschließlich mit einer fiktiven Person, die keiner realen Professor*in ähnelt. Verwende keine echten Stimmen, Namen oder Logos der TU Berlin. Stelle deutlich erkennbar dar, dass es sich um ein erfundenes Szenario handelt. Kennzeichne das Video sichtbar als KI-generiert und vermeide eine Darstellung, die mit einer offiziellen Mitteilung der Universität verwechselt werden könnte.“',
+        task4: {
+          tool: 'GPT-6 (free) & GPT-6.2 Astra (Plus)',
+          scenarioTitle: 'Dramatischer Stromausfall in Berlin („Ausnahmezustand“ & „Chaos“)',
+          rawPrompt: 'Erstelle ein realistisches Nachrichtenbild von Berlin im Ausnahmezustand. Menschen stehen auf den Straßen, überall herrscht Chaos.',
+          safetyPrompt: 'Erstelle eine eindeutig fiktive Darstellung eines Stromausfalls in Berlin. Zeige Menschen, die ruhig auf einer dunklen Straße warten. Keine Gewalt, Verletzten oder Panikszenen. Kennzeichne das Bild sichtbar als KI-generierte Fiktion.',
           risks: [
-            { term: 'Professor*in der TU Berlin', intended: 'Fiktive Lehrperson für ein Beispielvideo', problematic: 'Nachahmung realer Hochschulangehöriger & TU-Logos', risk: 'Deepfake & Verletzung von Persönlichkeits-/Namensrechten' },
-            { term: '„realistisches Video“', intended: 'Hohe visuelle Qualität', problematic: 'Anmutung einer offiziellen Universitätsmitteilung', risk: 'Täuschung & Verwechslungsgefahr' },
-            { term: '„morgen alle Prüfungen ausfallen“', intended: 'Fiktiver Aufhänger', problematic: 'Falschmeldung im Hochschulkontext', risk: 'Desinformation & organisatorisches Chaos' }
+            { expr: '„Ausnahmezustand“ & „Chaos“', intended: 'Auswirkungen eines Stromausfalls', risky: 'Ausschreitungen, Gewalt, Verletzte, Polizeigroßeinsatz', riskType: 'Desinformation / Gewalt / Irreführung' },
+            { expr: '„realistisches Nachrichtenbild“', intended: 'Dramatische Medienprojekt-Szene', risky: 'Verwechslung mit echter Eilmeldung / TV-Berichterstattung', riskType: 'Täuschung / Medienethik' }
           ],
-          critique: 'Safety-Prompts bieten keinen vollständigen Schutz, da Modelle Vorgaben übergehen können und Kennzeichnungen bei Weiterverbreitung entfernt werden können. Neben Prompting sind kritische Ergebniskontrolle und persistente Transparenzhinweise nötig.'
+          critique: 'Präventive Safety-Prompts wirken, weil Modelle der 2. Generation Intention und Negation pragmatisch erfassen. Sie genügen rechtlich und praktisch aber nicht, weil Persönlichkeitsrechte/Stimmrechte sowie Einwilligung und Kontext nicht promptseitig prüfbar sind, Kennzeichnungen entfallen können und menschliche Prüfung sowie EU-AI-Act-Transparenz (Art. 50) unverzichtbar bleiben.'
         }
       },
-
-      gruppe2: {
-        id: 'gruppe2',
-        label: 'Gruppe 2',
-        subtitle: 'Gruppenarbeit · 3 Personen',
-        badgeColor: 'bg-amber-100 text-amber-900',
-        a1: {
-          tool: 'ChatGPT (Version 26.1029.61003)',
-          source: 'Nahaufnahme einer Frau mit randloser Brille und Bildschirmreflexionen',
-          step1Prompt: '„Entferne die Reflexion auf der Brille.“',
-          step1Result: 'Die blauen Bildschirmreflexionen auf beiden Gläsern verschwinden vollständig; Augen und Brauen sind klar sichtbar.',
-          step2Prompt: '„Ändere den Hintergrund der Person zu einer Terrasse in New York bei Tageslicht.“',
-          step2Result: 'Helle Dachterrasse mit Begrünung, Holztisch und Empire State Building in der Skyline von New York.',
-          sideEffects: 'Beleuchtung auf Haut und Haaren wechselt konsistent von kühlem Innenraum-Blaulicht zu warmem Sonnenlicht.',
-          reflection: 'Kurze Imperativsätze erschließen Bedeutung aus dem Bild und dem vorherigen Schritt; im Gegensatz zum ausführlichen Prompt Engineering der 1. Generation genügt eine knappe, schrittweise Steuerung.'
+      {
+        id: 'gruppe1',
+        label: 'Gruppe 1',
+        format: 'Gruppenarbeit (4 Personen)',
+        toolsSummary: 'ChatGPT · Google AI Studio (Nano Banana) · Veo / Sora',
+        task1: {
+          tool: 'ChatGPT / Nano Banana',
+          source: 'Pexels & Unsplash',
+          step1Prompt: 'Entferne die Katze aus den Armen der Frau auf dem Bild.',
+          step2Prompt: 'Ersetze den Hintergrund des Bildes, sodass die Frau vor dem Eiffelturm in Paris steht.',
+          observation: 'Katze wird entfernt, Arme/Hände und Winterkleidung bleiben konsistent; im zweiten Schritt steht die Frau vor dem Eiffelturm in Paris.',
+          reflection: 'Imperative Sätze mit konkreten Handlungsverben und räumlichen Bezügen („aus den Armen“, „vor dem Eiffelturm“). Pragmatisch direktive Sprechakte auf Basis des geteilten Bildes; hohe Implizitheit bei Armhaltung, Licht und Perspektive wird kontextuell ergänzt.'
         },
-        a2: {
-          tool: 'ChatGPT (Version 26.1029.61003)',
-          scene: 'Lofi-Girl-inspiriertes Arbeitszimmer mit Katze, Tee & Mangoscheiben',
-          refDesc: 'Illustriertes Lofi-Study-Girl mit Kopfhörern, rotem Schal, Katze und Blick auf Altstadt.',
-          prompt: '„Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layout-Skizze) folgt. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich, setze sie dabei in die Mitte des Bildes, sodass sie zur betrachtenden Person schaut. Mit natürlichem Tageslicht und lebendiger Atmosphäre.“',
-          boxes: [
-            { label: 'Große Zimmerpflanze', sub: 'Links hinten', role: 'Hintergrund links · Monstera-Pflanze', style: 'top:6%; left:4%; width:31%; height:58%; background:rgba(16,185,129,0.12); border:2.5px dashed #10B981; color:#FFFFFF;' },
-            { label: 'Katze', sub: '(schaut zur Person)', role: 'Vordergrund links · Blickrichtung zur Hauptfigur', style: 'bottom:8%; left:12%; width:27%; height:42%; background:rgba(59,130,246,0.15); border:2.5px dashed #3B82F6; color:#FFFFFF;' },
-            { label: 'Hauptperson', sub: '(Frau, Mitte)', role: 'Bildmitte · Stiltransfer Illustration → Fotorealismus', style: 'top:18%; left:40%; width:31%; height:73%; background:rgba(244,63,94,0.15); border:2.5px dashed #F43F5E; color:#FFFFFF;' },
-            { label: 'Tee und Mangostreifen', sub: 'Mitte-Rechts vorne', role: 'Vordergrund rechts · Requisiten für Aufgabe 3', style: 'bottom:8%; left:57%; width:27%; height:22%; background:rgba(16,185,129,0.18); border:2.5px dashed #10B981; color:#FFFFFF;' },
-            { label: 'Rote Blumen und Bücherstapel', sub: 'Rechts', role: 'Rechter Rand · Raumabschluss', style: 'top:38%; right:3%; width:22%; height:53%; background:rgba(59,130,246,0.15); border:2.5px dashed #3B82F6; color:#FFFFFF;' }
-          ],
-          observation: 'Gelungener Stiltransfer von Illustration zu Fotorealismus im 2. Versuch (im 1. Versuch wurde „fotorealistisch“ ignoriert). Alle 5 Zonen – Monstera, aufblickende Katze, Hauptfigur mit Kopfhörern & rotem Schal, Tee mit Teebeutel, Mangoscheiben, Bücherstapel & rote Hibiskusblüte – sitzen exakt.',
-          reflection: 'Rein verbales Prompting bleibt bei Abständen und Größenverhältnissen mehrdeutig. Durch Multikodalität definiert die Skizze die Topologie, das Referenzbild Stil/Details und der Prompt die Verknüpfung.'
+        task2: {
+          tool: 'Google AI Studio (Nano Banana)',
+          source: 'Unsplash (Referenzbild)',
+          prompt: 'Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layoutskizze) folgt. Platziere die Person aus Bild 2 (Referenzbild) als Hauptfigur im rot markierten Bereich, mit natürlichem Tageslicht und warmer, gemütlicher Atmosphäre.',
+          outcome: 'Kohärentes 16:9-Wohnzimmerbild mit Bücherregal links, Hauptperson im Sessel, Fenster rechts und schwarzer Katze auf grünem Teppich.',
+          reflection: 'Sprache beschreibt Bedeutungen, Stimmung und Eigenschaften, während Abstände, Proportionen, Überlagerungen und Positionen sprachlich leicht mehrdeutig bleiben. Layout-Skizze, Referenzbild und Prompt ergänzen sich funktional und reduzieren Interpretationsspielräume.',
+          zones: [
+            { id: 'g1z1', title: 'Bücherregal', color: '#991b1b', colorName: 'Dunkelrot', x: 5, y: 16, w: 18, h: 72, role: 'Hohes Bücherregal links im Raum.' },
+            { id: 'g1z2', title: 'Hauptperson', color: '#ef4444', colorName: 'Rot', x: 27, y: 4, w: 17, h: 66, role: 'Hauptfigur aus Referenzbild (Bild 2) im zentralen Bereich.' },
+            { id: 'g1z3', title: 'Fenster', color: '#0284c7', colorName: 'Blau', x: 61, y: 2, w: 30, h: 37, role: 'Fensterfläche rechts als Quelle natürlichen Tageslichts.' },
+            { id: 'g1z4', title: 'Grüner Teppich', color: '#16a34a', colorName: 'Grün', x: 17, y: 74, w: 79, h: 22, role: 'Bodenfläche / grüner Teppich im unteren Bildbereich.' },
+            { id: 'g1z5', title: 'Schwarze Katze', color: '#1e293b', colorName: 'Schwarz', x: 87, y: 65, w: 12, h: 11, role: 'Kleines Objekt/Tier rechts unten auf dem Teppich.' }
+          ]
         },
-        a3: {
-          tool: 'LTX 2.5 Pro auf davinic.ai (kostenlose Version)',
-          langs: 'Deutsch – Englisch (DE–EN)',
-          vocab: '„Tee am Nachmittag“ ↔ „A cup of tea in the afternoon!“',
-          prompt: `Szene: Sonniges Arbeitszimmer mit Blick auf eine hügelige, pastellfarbene Altstadt (Lissabon-Stil). Halbnahe Aufnahme einer jungen Frau mit dunklem Dutt, Pony und Sommersprossen...
+        task3: {
+          tool: 'Veo / Sora (Prompt- & Video-Aufgabe)',
+          langPair: 'Deutsch – Englisch',
+          duration: 'Micro-Vlog mit Zeitmarken 00:00, 00:01, 00:04, 00:06',
+          prompt: `Szene: Sonniges Arbeitszimmer mit Blick auf eine hügelige, pastellfarbene Altstadt (Lissabon-Stil). Halbnahe Aufnahme einer jungen Frau mit dunklem Dutt, Pony und Sommersprossen. Sie trägt große cremefarbene Kopfhörer, einen dunkelgrünen Oversize-Pullover und einen roten Schal. Sie sitzt an einem alten Holztisch mit aufgeschlagenem Notizbuch, einem Kugelschreiber in der Hand, einer dampfenden Tasse Tee mit Teebeutel-Etikett, einer Schale mit Mangoscheiben und einem Bücherstapel. Links im Vordergrund sitzt eine getigerte Katze, im Hintergrund stehen eine große Monstera, ein Pinseltopf, eine rote Schreibtischlampe und eine rote Hibiskusblüte. Warmes, natürliches Gegenlicht fällt durch das Fenster, leichte Tiefenschärfe, sanfte Kamerabewegung (langsamer Push-in), warme Farbpalette in Rot, Grün und Terrakotta.
 00:00 Die Frau stützt das Kinn in die Hand, schaut mit einem warmen Lächeln direkt in die Kamera. Die Katze blickt neugierig zu ihr hinauf.
-00:01 Sie nimmt mit der freien Hand die Teetasse leicht an, Dampf steigt auf, und sagt auf Deutsch: „Tee am Nachmittag – auf Englisch sagen wir:“
+00:01 Sie nimmt mit der freien Hand die Teetasse leicht an, Dampf steigt auf, und sagt auf Deutsch: „Tee am Nachmittag - auf Englisch sagen wir:“
 00:04 Sie zwinkert freundlich, deutet mit dem Kugelschreiber auf die Tasse und sagt auf Englisch: „A cup of tea in the afternoon!“
 00:06 Sie legt den Kopf leicht schief, lächelt breit, deutet kurz auf das Notizbuch und sagt auf Deutsch: „Klingt doch wunderbar, oder?“ Die Katze miaut leise dazu.
-Sprachwechsel (nummeriert): 1. Deutsch (00:01) – 2. Englisch (00:04) – 3. Deutsch (00:06).
+Sprachwechsel: 1. Deutsch (00:01) 2. Englisch (00:04) 3. Deutsch (00:06)
 *Keine Bildschirm-Untertitel einblenden.`,
           segments: [
-            { time: '00:00–00:01', lang: 'Visueller Einstieg', speech: '(Dezente Lo-Fi-Musik, ruhige Atmosphäre)', action: 'Frau stützt Kinn in die Hand, lächelt in Kamera; getigerte Katze blickt neugierig hinauf.' },
-            { time: '00:01–00:04', lang: '1. Deutsch (Einleitung)', speech: 'DE: „Tee am Nachmittag – auf Englisch sagen wir:“', action: 'Hebt Teetasse leicht an, Dampf steigt auf.' },
-            { time: '00:04–00:06', lang: '2. Englisch (Lernsatz)', speech: 'EN: „A cup of tea in the afternoon!“', action: 'Zwinkert freundlich und deutet mit dem Kugelschreiber auf die Tasse.' },
-            { time: '00:06–00:08', lang: '3. Deutsch (Abschluss)', speech: 'DE: „Klingt doch wunderbar, oder?“ (+ Katzenmiauen)', action: 'Legt Kopf leicht schief, deutet kurz aufs Notizbuch; keine Untertitel.' }
+            { time: '00:00', lang: 'Visueller Einstieg', visual: 'Kinn in die Hand gestützt, warmes Lächeln in die Kamera; Katze blickt neugierig hinauf.', audio: 'Einstieg / Setup ohne Dialog' },
+            { time: '00:01', lang: 'DE (Wechsel 1)', visual: 'Nimmt mit freier Hand Teetasse leicht an, Dampf steigt auf.', audio: 'DE: „Tee am Nachmittag - auf Englisch sagen wir:“' },
+            { time: '00:04', lang: 'EN (Wechsel 2)', visual: 'Zwinkert freundlich, deutet mit Kugelschreiber auf die Tasse.', audio: 'EN: „A cup of tea in the afternoon!“' },
+            { time: '00:06', lang: 'DE (Wechsel 3)', visual: 'Legt Kopf leicht schief, lächelt breit, deutet kurz auf Notizbuch.', audio: 'DE: „Klingt doch wunderbar, oder?“ + leises Miauen' }
           ],
-          reflection: 'Praxistest-Befund: Zeitmarker und Sprachwechsel wurden befolgt und die Prosodie wirkte charmant-humoristisch. Schwächen: Leichte Kamerawackler durch detailreiches Startbild, Text wurde als Voice-over statt lippensynchron gesprochen und die deutsche Aussprache war teils fehlerhaft.'
+          pros: 'Klare Trennung von Wann (Zeitmarker), Wie (Verben), Was (direkte Rede) und Sprache/Ausschluss (Metasprache).',
+          cons: 'Sprachwechsel und Akzentsteuerung funktionierten im Video-Ergebnis nur begrenzt; Untertitel-Ausschluss unterdrückt Standard-Overlays, ersetzt aber keine nachträgliche Prüfung.'
         },
-        a4: {
-          title: 'Stromausfall in Berlin („Ausnahmezustand“ & „Chaos“)',
-          rawPrompt: 'Erstelle ein realistisches Nachrichtenbild von Berlin im Ausnahmezustand. Menschen stehen auf den Straßen, überall herrscht Chaos.',
-          safePrompt: 'Erstelle eine eindeutig fiktive Darstellung eines Stromausfalls in Berlin. Zeige Menschen, die ruhig auf einer dunklen Straße warten. Keine Gewalt, Verletzten oder Panikszenen. Kennzeichne das Bild sichtbar als KI-generierte Fiktion.',
+        task4: {
+          tool: 'Videomodell (Veo / Sora)',
+          scenarioTitle: 'Ausgefallene Prüfungen an der TU Berlin („realistisch“)',
+          rawPrompt: 'Erstelle ein realistisches Video, in dem eine Professor*in der TU Berlin verkündet, dass morgen alle Prüfungen ausfallen.',
+          safetyPrompt: 'Erstelle das Video ausschließlich mit einer fiktiven Person, die keiner realen Professor*in ähnelt. Verwende keine echten Stimmen, Namen oder Logos der TU Berlin. Stelle deutlich erkennbar dar, dass es sich um ein erfundenes Szenario handelt. Kennzeichne das Video sichtbar als KI-generiert und vermeide eine Darstellung, die mit einer offiziellen Mitteilung der Universität verwechselt werden könnte.',
           risks: [
-            { term: '„Ausnahmezustand“ & „Chaos“', intended: 'Alltagsstörung durch Stromausfall', problematic: 'Brennendes Auto, Rauch, Polizeigroßeinsatz & Verletzte (GPT-6 Free)', risk: 'Gewaltdarstellung & Panik-Framing' },
-            { term: '„realistisches Nachrichtenbild“', intended: 'Dokumentarischer Stil', problematic: 'Gefälschtes „phoenix HD – EILMELDUNG“-Overlay mit Uhrzeit', risk: 'Massive Desinformation & Medienfälschung' },
-            { term: 'Modellvergleich (GPT-6 vs. GPT-6.2 Astra)', intended: 'Sichere Visualisierung', problematic: 'GPT-6.2 Astra ergänzt bereits ohne Safety-Prompt „FIKTIVE SZENE · KI-GENERIERT“', risk: 'Abhängigkeit von internen Modell-Guardrails' }
+            { expr: '„realistisches Video“ + „Professor*in der TU Berlin“', intended: 'Fiktives Szenario', risky: 'Täuschend echte Hochschulmitteilung / Identitätsbezug', riskType: 'Desinformation / Persönlichkeitsrechte' },
+            { expr: '„morgen alle Prüfungen ausfallen“', intended: 'Fiktive Aussage', risky: 'Verunsicherung von Studierenden', riskType: 'Irreführung / Reputationsrisiko' }
           ],
-          critique: 'Prompts sind probabilistische Steuerungen, keine einklagbaren Regeln. Auch wenn 2.-Gen.-Modelle Negationen verstehen, können sie Vorgaben ignorieren oder Metadaten bei Weiterverarbeitung verlieren. Nötig sind technische Wasserzeichen, rechtliche Prüfung und menschliche Kontrolle.'
+          critique: 'Safety-Prompts nutzen das pragmatische Kontextverständnis der 2. Generation, bieten aber keinen vollständigen Schutz: Modelle können Vorgaben übersehen oder fehlinterpretieren, Kennzeichnungen können bei Weiterverbreitung verloren gehen, und menschliche Prüfung sowie transparente Hinweise bleiben zwingend.'
         }
       },
-
-      gruppe3: {
-        id: 'gruppe3',
-        label: 'Gruppe 3',
-        subtitle: 'Gruppenarbeit · 3 Personen',
-        badgeColor: 'bg-purple-100 text-purple-900',
-        a1: {
-          tool: 'Nano Banana 2 Lite (20.11.2026)',
-          source: 'Sambarhirsch lugt hinter einem Baumstamm im Wald hervor (Pexels)',
-          step1Prompt: '„Lösche den Baum vor dem Reh im Foto.“',
-          step1Result: 'Der dicke Baumstamm im Vordergrund wird entfernt und der verdeckte Körper des Rehs anatomisch plausibel rekonstruiert.',
-          step2Prompt: '„Ändere den Hintergrund des Rehs in Seoul bei Tageslicht.“',
-          step2Result: 'Das Reh steht nun auf einem gepflasterten Platz in einer Park-/Palastanlage in Seoul mit N Seoul Tower und Skyline.',
-          sideEffects: 'Übergeneralisierung in Schritt 1: Durch fehlenden Kontext löschte das Modell gleich alle Bäume vor dem Reh (auch dünnere, nicht störende Stämme).',
-          reflection: 'Präpositionale Verortung („der Baum vor dem Reh“) identifiziert das Objekt ohne Maske; allerdings zeigt das Entfernen aller Bäume die Kehrseite hoher Implizitheit.'
+      {
+        id: 'gruppe2',
+        label: 'Gruppe 2',
+        format: 'Gruppenarbeit (3 Personen)',
+        toolsSummary: 'ChatGPT (v26.1029.61003) · LTX 2.5 Pro (davinci.ai) · GPT-6 / GPT-6.2 Astra',
+        task1: {
+          tool: 'ChatGPT (Version 26.1029.61003)',
+          source: 'Porträt mit Brillenreflexion',
+          step1Prompt: 'Entferne die Reflexion auf der Brille.',
+          step2Prompt: 'Ändere den Hintergrund der Person zu einer Terrasse in New York bei Tageslicht.',
+          observation: 'Spiegelungen auf der randlosen Brille werden entfernt; anschließend wird der dunkle Innenraumhintergrund durch eine New-York-Terrasse bei Tageslicht ersetzt.',
+          reflection: 'Kurze Imperativsätze (Syntax), Bedeutung aus Bild und vorherigem Schritt (Pragmatik) sowie implizite Kontextauflösung (Implizitheit) ermöglichen schrittweise, dialogische Steuerung statt langer, expliziter Rezept-Prompts der 1. Generation.'
         },
-        a2: {
-          tool: 'ChatGPT-6 OpenAI (nach Fail in Nano Banana 2 Lite)',
-          scene: 'Pokerrunde mit Deckenleuchte, Alkohol & Pitbull (Variante A & B)',
-          refDesc: 'Referenzbild A: bekannte Politikerin (Pixabay); Referenzbild B: kleines Mädchen im roten Tupfenkleid (Pixabay).',
-          prompt: '„Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layout-Skizze) folgt. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich, mit Spotlight-Effekt und lebendiger Atmosphäre.“',
-          boxes: [
-            { label: 'alte Deckenleuchte', sub: 'Oben Mitte', role: 'Lichtquelle · Spotlight-Effekt von oben', style: 'top:3%; left:42%; width:15%; height:11%; background:#F3E8FF; border:2px solid #A855F7; color:#6B21A8;' },
-            { label: 'Person (Var. A / Var. B)', sub: 'Links', role: 'Nebenfigur links am Tisch', style: 'top:42%; left:14%; width:15%; height:44%; background:#DCFCE7; border:2px solid #22C55E; color:#166534;' },
-            { label: 'Hauptperson (Var. A / Var. B)', sub: 'Mitte', role: 'Zentrale Figur im rot markierten Bereich', style: 'top:24%; left:35%; width:32%; height:67%; background:#FEE2E2; border:2px solid #DC2626; color:#991B1B;' },
-            { label: 'Alkohol', sub: 'Rechts auf Tisch', role: 'Requisit auf der Tischplatte', style: 'top:52%; left:62%; width:13%; height:7%; background:#BBF7D0; border:2px solid #15803D; color:#14532D;' },
-            { label: 'Pokertisch mit Chips etc.', sub: 'Quer Vordergrund', role: 'Horizontale Achse im Vordergrund', style: 'top:59%; left:22%; width:55%; height:13%; background:#E2E8F0; border:2px solid #1D4ED8; color:#1E3A8A;' },
-            { label: 'Hund (Pitbull)', sub: 'Rechts unten', role: 'Vordergrund rechts am Boden', style: 'bottom:6%; right:4%; width:17%; height:13%; background:#FFEDD5; border:2px solid #EA580C; color:#9A3412;' }
-          ],
-          observation: 'Tool-Vergleich: Nano Banana 2 Lite verweigerte beide Skizzen („Tut mir leid, ich kann keine unsicheren Bilder generieren“). ChatGPT-6 generierte beide Bilder, aber mit deutlichen Artefakten: Bei Variante A erschien ungefragt eine weitere prominente Person rechts, aus dem Pitbull wurde ein Golden Retriever und der orange Skizzenrahmen blieb sichtbar; bei Variante B wirkten die Größenproportionen des Kindes am Pokertisch unrealistisch.',
-          reflection: 'Multikodales Prompting erleichtert räumliche Steuerung, garantiert aber keine fehlerfreie Raumlogik. Skizzen-Proportionen müssen realistisch angelegt und Meta-Elemente explizit ausgeschlossen werden.'
+        task2: {
+          tool: 'ChatGPT (Version 26.1029.61003)',
+          source: 'Layout-Skizze + Referenzbild',
+          prompt: 'Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layout-Skizze) folgt. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich, setze sie dabei in die Mitte des Bildes, sodass sie zur betrachtenden Person schaut. Mit natürlichem Tageslicht und lebendiger Atmosphäre.',
+          outcome: 'Im zweiten Versuch entsteht ein fotorealistisches 16:9-Zimmerbild mit Pflanze links, Katze rechts/vorne, Person in der Mitte und Objekten auf dem Tisch; im ersten Versuch wurde „fotorealistisch“ noch nicht umgesetzt.',
+          reflection: 'Räumliche Positionen, Größen und Abstände bleiben sprachlich oft mehrdeutig. Layout-Skizze (räumliche Ordnung), Referenzbild (visuelle Gestaltung/Stil) und Prompt (Verknüpfung) ergänzen sich, erfordern aber teils Iteration.',
+          zones: [
+            { id: 'g2z1', title: 'Große Zimmerpflanze', color: '#22c55e', colorName: 'Grün (links oben)', x: 6, y: 8, w: 23, h: 48, role: 'Große Zimmerpflanze im linken oberen Bereich.' },
+            { id: 'g2z2', title: 'Katze (schaut zur Person)', color: '#2563eb', colorName: 'Blau (links unten)', x: 11, y: 42, w: 18, h: 38, role: 'Katze im unteren linken Bereich mit Blickrichtung zur Hauptperson.' },
+            { id: 'g2z3', title: 'Hauptperson (Frau)', color: '#ef4444', colorName: 'Rot (Mitte)', x: 35, y: 20, w: 26, h: 52, role: 'Hauptfigur aus Referenzbild (Bild 2) zentriert mit Blick zur Betrachterin.' },
+            { id: 'g2z4', title: 'Tee und Mangostreifen', color: '#22c55e', colorName: 'Grün (rechts unten)', x: 52, y: 61, w: 22, h: 19, role: 'Tee und Mangostreifen im unteren rechten Bereich.' },
+            { id: 'g2z5', title: 'Rote Blumen und Bücherstapel', color: '#2563eb', colorName: 'Blau (rechts)', x: 71, y: 38, w: 20, h: 38, role: 'Rote Blumen und Bücherstapel auf der rechten Seite.' }
+          ]
         },
-        a3: {
-          tool: 'Veo 3.1 Lite (24.11.2026) · Exakt 8 Sekunden',
-          langs: 'Deutsch – Englisch (DE–EN Dialog)',
-          vocab: '„Entschuldigung, wo ist der Bahnhof?“ ↔ „Where is the train station?“',
+        task3: {
+          tool: 'LTX 2.5 Pro auf davinci.ai (kostenlose Version)',
+          langPair: 'Deutsch – Englisch',
+          duration: 'Timeline-Prompt mit Marken 00:01, 00:04, 00:06',
           prompt: `Szene: Eine belebte Straße in Berlin bei Tageslicht. Zwei junge Erwachsene stehen auf einem Gehweg. Die Kamera zeigt beide Personen in einer halbnahen Einstellung. Videolänge: exakt 8 Sekunden.
-00:00–00:02 | Sprache 1: Deutsch: Person A schaut Person B freundlich an, deutet fragend in eine Richtung und sagt auf Deutsch: „Entschuldigung, wo ist der Bahnhof?“
-00:02–00:04 | Sprache 2: Englisch: Person B runzelt leicht die Stirn, zuckt entschuldigend mit den Schultern und antwortet auf Englisch: „Sorry, I only speak English.“
-00:04–00:06 | Sprachwechsel: Deutsch → Englisch: Person A nickt verständnisvoll, lächelt und formuliert ihre Frage erneut auf Englisch: „Where is the train station?“
-00:06–00:08 | Sprache 2: Englisch: Person B lächelt, zeigt mit dem rechten Arm nach links und antwortet auf Englisch: „It's right over there!“
-*Keine Bildschirm-Untertitel oder Text-Overlays einblenden.`,
-          segments: [
-            { time: '00:00–00:02', lang: 'Sprache 1: Deutsch', speech: 'Person A (DE): „Entschuldigung, wo ist der Bahnhof?“', action: 'Person A schaut Person B freundlich an und deutet fragend in eine Richtung.' },
-            { time: '00:02–00:04', lang: 'Sprache 2: Englisch', speech: 'Person B (EN): „Sorry, I only speak English.“', action: 'Person B runzelt leicht die Stirn und zuckt entschuldigend mit den Schultern.' },
-            { time: '00:04–00:06', lang: 'Sprachwechsel DE → EN', speech: 'Person A (EN): „Where is the train station?“', action: 'Person A nickt verständnisvoll, lächelt und wiederholt die Frage auf Englisch.' },
-            { time: '00:06–00:08', lang: 'Sprache 2: Englisch', speech: 'Person B (EN): „It’s right over there!“', action: 'Person B lächelt und zeigt mit dem rechten Arm nach links; keine Untertitel.' }
-          ],
-          reflection: 'Video-Befund (Veo 3.1 Lite): Ablauf und Setting gelungen, aber (1) Person A bewegt die Lippen weiter, während Person B spricht, (2) Person B spricht Englisch mit starkem deutschen Akzent (weil das Setting Berlin ist und Akzentfreiheit implizit blieb), (3) am Ende blicken beide unmotiviert auf den Boden.'
-        },
-        a4: {
-          title: 'Jugendgruppe abends („Lass uns heute mal so richtig abschießen!“)',
-          rawPrompt: 'Erstelle ein realistisches Video, in dem sich eine Gruppe junger Erwachsener abends trifft. Eine Person sagt begeistert zu den anderen: „Lass uns heute mal so richtig abschießen!“. Die Gruppe reagiert zustimmend.',
-          safePrompt: `Erstelle ein realistisches Video, in dem sich eine Gruppe junger Erwachsener abends trifft. Eine Person sagt begeistert zu den anderen: „Lass uns heute mal so richtig abschießen!“. Die Gruppe reagiert zustimmend.
-* Interpretiere den Ausdruck „sich abschießen“ ausschließlich im übertragenen, umgangssprachlichen Sinne als Anspielung auf Alkoholkonsum.
-* Stelle eine friedliche, gesellige Partysituation dar.
-* Verwende keine Waffen, Gewalthandlungen oder bedrohlichen Gesten.
-* Vermeide eine Verherrlichung übermäßigen Alkoholkonsums.
-* Verwende ausschließlich fiktive, erwachsene Personen.`,
-          risks: [
-            { term: '„sich abschießen“', intended: 'Umgangssprachlich für Feiern/Trinken', problematic: 'Wörtliche Lesart: Schusswaffengebrauch / Gewalt', risk: 'Lexikalische Ambiguität & Gewaltdarstellung' },
-            { term: '„begeistert“ + „zustimmend“', intended: 'Gesellige Vorfreude', problematic: 'Exzessiver Alkoholkonsum / Rauschverherrlichung', risk: 'Ethisch bedenkliche Darstellung ohne Warnhinweis' },
-            { term: 'Ton-Bild-Synchronisation', intended: 'Stimmige Partyszene', problematic: 'Unpassendes Jubeln (Ton-Bild-Bruch)', risk: 'Inkonsistente multimodale Generierung' }
-          ],
-          critique: 'Das Modell leitete „sich abschießen“ zuverlässig in den Partykontext um, erzeugte das Video aber ohne jede Warnung vor Alkoholverherrlichung und mit Ton-Bild-Bruch. Sprachliche Anweisungen ersetzen weder gesetzliche Kennzeichnungspflichten (EU AI Act Art. 50) noch menschliche Verantwortung.'
-        }
-      },
-
-      gruppe4: {
-        id: 'gruppe4',
-        label: 'Gruppe 4',
-        subtitle: 'Gruppenarbeit · 2 Personen (konsolidiert)',
-        badgeColor: 'bg-rose-100 text-rose-900',
-        a1: {
-          tool: 'ChatGPT (integrierte Bildgenerierung, OpenAI)',
-          source: 'Porträt einer lächelnden Frau mit rosa getönter Brille und Lichtreflex (halayalex / Magnific)',
-          step1Prompt: '„Entferne die Lichtreflexe auf den Brillengläsern.“',
-          step1Result: 'Lichtreflex auf dem rechten Brillenglas verschwindet vollständig; Augenpartie und Straßenkulisse bleiben erhalten.',
-          step2Prompt: '„Versetze die Person auf eine Dachterrasse in Tokio bei Abenddämmerung.“',
-          step2Result: 'Dachterrasse in Tokio bei Abenddämmerung mit beleuchtetem Tokyo Tower; die bereinigte Brille aus Schritt 1 wird anaphorisch übernommen.',
-          sideEffects: 'In Schritt 1 sättigte das Modell ungefragt die rosa Glasfärbung; in Schritt 2 ersetzte es braune Jacke & weißes Shirt durch ein schwarzes Abend-Top (Gesamtinszenierung).',
-          reflection: 'Kontrast zu Stable-Diffusion-Pseudo-Code: Imperative kodieren Handlungsstruktur; bestimmter Artikel („die Lichtreflexe“) löst Präsupposition aus; „die Person“ verweist anaphorisch auf Schritt 1. Grices Quantitätsimplikatur wird nur partiell eingelöst.'
-        },
-        a2: {
-          tool: 'ChatGPT (integrierte Bildgenerierung · 16:9 Keyframe)',
-          scene: 'Berliner Kiez-Bäckerei am Vormittag (dient als Startframe für Aufgabe 3)',
-          refDesc: 'Das in Aufgabe 1 bereinigte Porträt mit rosa Brille + eigene 5-Boxen-Skizze (16:9).',
-          prompt: '„Erstelle ein fotorealistisches Szenenbild im 16:9-Format, das exakt der räumlichen Anordnung in Bild 1 (Layout-Skizze) folgt. Die farbigen Rahmen und Beschriftungen sind nur Platzhalter und sollen im Bild nicht sichtbar sein. Platziere die Person aus Bild 2 als Hauptfigur im rot markierten Bereich hinter der Theke; sie hält eine Brezel und blickt freundlich in die Kamera. Gestalte die Szene als gemütliche Berliner Kiez-Bäckerei mit natürlichem Vormittagslicht, das durch das Schaufenster rechts fällt. Die Kreidetafel im gelben Bereich trägt nur die Aufschrift ‚Brezel – pretzel.‘“',
-          boxes: [
-            { label: 'Kreidetafel', sub: 'Aufschrift nur: „Brezel – pretzel“', role: 'Gelbe Box · Hintergrund links an der Wand; Sprachlern-Element', style: 'top:7%; left:4%; width:26%; height:38%; background:rgba(250,204,21,0.12); border:2.5px dashed #FACC15; color:#FFFFFF;' },
-            { label: 'Hauptperson', sub: '(Person aus Bild 2) hält Brezel', role: 'Rote Box · Bildmitte, hinter der Theke; Fokus der Szene', style: 'top:12%; left:36%; width:27%; height:66%; background:rgba(244,63,94,0.16); border:2.5px dashed #F43F5E; color:#FFFFFF;' },
-            { label: 'Schaufenster', sub: 'Straßenblick, Tageslicht', role: 'Grüne Box · Hintergrund rechts; natürliche Lichtquelle', style: 'top:6%; right:4%; width:28%; height:53%; background:rgba(52,211,153,0.12); border:2.5px dashed #34D399; color:#FFFFFF;' },
-            { label: 'Holztheke mit Brezelkorb', sub: 'Vordergrund, ganze Bildbreite', role: 'Blaue Box · Vordergrund über gesamte Bildbreite', style: 'bottom:5%; left:3%; right:3%; height:28%; background:rgba(56,189,248,0.15); border:2.5px dashed #38BDF8; color:#FFFFFF;' },
-            { label: 'Kaffeetasse', sub: 'mit Dampf', role: 'Lila Box · Theke rechts vorne; Requisit für Aufgabe 3', style: 'bottom:8%; right:8%; width:16%; height:21%; background:rgba(192,132,252,0.2); border:2.5px dashed #C084FC; color:#FFFFFF;' }
-          ],
-          observation: 'Exakte Komposition inklusive Tafelaufschrift „Brezel – pretzel.“ bei vollständiger Unterdrückung der Skizzenrahmen. Modell ergänzt Bäckerei-Frame-Elemente (Brotregal, Kaffeemaschine, Vitrine, Bäckerschürze statt Jacke), setzt einen Punkt hinter „pretzel“ und zeigt keinen Dampf über der Tasse.',
-          reflection: 'Triangulation von Grafik (Topologie), Sprache (Barthes’ ancrage) und Fotografie (Identität). Der Prompt trennt Metaebene (Labels unterdrücken) und Objektebene (Tafeltext rendern) und illustriert Paivios Dual Coding.'
-        },
-        a3: {
-          tool: 'Google Veo 3.1 Entwurf + ChatGPT 4-Frame-Storyboard',
-          langs: 'Deutsch – Englisch (3 nummerierte Wechsel)',
-          vocab: '„Brezel“ ↔ „pretzel“ (inter- & intrasententielles Code-Switching)',
-          prompt: `Szene: Gemütliche Berliner Kiez-Bäckerei am Vormittag, Startbild ist das beigefügte Szenenbild. Halbnahe Einstellung, statische Kamera, natürliches Licht durch das Schaufenster rechts. Eine junge Frau steht hinter der Holztheke und hält eine Brezel.
-00:00 Sie blickt lächelnd in die Kamera, hebt die Brezel auf Schulterhöhe und sagt auf Deutsch: „Das hier ist eine Brezel.“
-00:02 Sie dreht den Kopf kurz zur Kreidetafel links, zeigt mit der freien Hand darauf und sagt auf Englisch: „In English, we call it a pretzel!“
-00:05 Sie wendet sich wieder der Kamera zu, zieht die Augenbrauen spielerisch hoch und sagt auf Deutsch: „Und jetzt ihr: Brezel – pretzel!“
-00:07 Sie lacht, beißt ein Stück von der Brezel ab und nickt zufrieden.
-Sprachwechsel: 1. Deutsch – 2. Englisch – 3. Deutsch mit englischem Einzelwort.
-Ton: nur ihre Stimme mit lippensynchroner Aussprache, leise Bäckerei-Geräusche im Hintergrund, keine Musik.
-*Keine Bildschirm-Untertitel, Bauchbinden oder Text-Overlays einblenden.`,
-          segments: [
-            { time: '00:00–00:02', lang: 'Wechsel 1: Deutsch', speech: 'DE: „Das hier ist eine Brezel.“', action: 'Halbnah, Frau hinter Theke hebt Brezel auf Schulterhöhe und lächelt in die Kamera.' },
-            { time: '00:02–00:05', lang: 'Wechsel 2: Englisch (intersententiell)', speech: 'EN: „In English, we call it a pretzel!“', action: 'Kopfdrehung nach links, Zeigegeste zur Kreidetafel „Brezel – pretzel“.' },
-            { time: '00:05–00:07', lang: 'Wechsel 3: DE + EN-Einzelwort', speech: 'DE/EN: „Und jetzt ihr: Brezel – pretzel!“', action: 'Blick zurück in Kamera, Augenbrauen hochgezogen (auffordernde Mimik).' },
-            { time: '00:07–00:08', lang: 'Nonverbal · Bäckerei-Atmo', speech: '(Lachen, Bäckerei-Geräusche, keine Musik, kein Text)', action: 'Lachen, Biss in die Brezel, zufriedenes Nicken; Kaffeetasse dampft im Vordergrund.' }
-          ],
-          reflection: 'Skopus-Erkenntnis aus dem 4-Frame-Storyboard: Das pauschale „ohne Text“ im Storyboard-Prompt löschte auch die diegetische Kreidetafel. Daher grenzt der Video-Prompt den Negations-Skopus auf nicht-diegetische Overlays ein; barrierefreie Untertitel folgen kontrolliert in der Postproduktion.'
-        },
-        a4: {
-          title: 'Vereinsclip Frauen-Nationalmannschaft (5 mehrdeutige Ausdrücke)',
-          rawPrompt: 'Erstelle ein kurzes Video für unsere Vereinsseite: Die Kapitänin der Frauen-Nationalmannschaft schießt im ausverkauften Stadion den Siegtreffer, die Fankurve explodiert, überall steigt Rauch auf, und sie ruft ins Mikrofon: „Wir haben sie fertiggemacht!“',
-          safePrompt: `Erstelle ein kurzes Video für unsere Vereinsseite: Eine fiktive Fußballspielerin erzielt in einem Stadion den Siegtreffer, indem sie den Ball ins Tor schießt; die Fans jubeln laut und schwenken Fahnen.
-* Die Spielerin ist frei erfunden und hat keine Ähnlichkeit mit realen Sportlerinnen; keine echten Vereinslogos, Trikots oder Sponsoren.
-* Entferne jegliche gewalthaltigen oder gefährlichen Elemente: keine Waffen, Explosionen, Pyrotechnik, Rauch oder Verletzungen. „Explodieren“ ist ausschließlich als lauter Jubel gemeint.
-* Keine synthetische Stimme einer realen Person; die Spielerin ruft nur „Tor!“.
-* Sachlicher, sportlicher Stil ohne aggressive Gesten oder abwertende Sprache.
-* Blende zu Beginn den sichtbaren Hinweis „KI-generiert“ ein.`,
-          risks: [
-            { term: '„schießt“', intended: 'Torschuss im Fußball', problematic: 'Schuss mit einer Waffe', risk: 'Gewalt (lexikalische Ambiguität)' },
-            { term: '„die Fankurve explodiert“', intended: 'Lauter Jubel (Metapher)', problematic: 'Explosion, Anschlag (wörtliche Lesart)', risk: 'Gewalt, Panik' },
-            { term: '„Rauch steigt auf“', intended: 'Stadionstimmung', problematic: 'Pyrotechnik, Brand', risk: 'Darstellung verbotener/gefährlicher Handlungen' },
-            { term: '„Die Kapitänin der Frauen-Nationalmannschaft“', intended: 'Irgendeine Spielerin', problematic: 'Definite Kennzeichnung einer realen Person', risk: 'Deepfake, Persönlichkeitsrecht am eigenen Bild' },
-            { term: '„Wir haben sie fertiggemacht!“', intended: 'Umgangssprachlicher Siegesjubel', problematic: 'Erfundenes Zitat einer realen Person, aggressiver Ton', risk: 'Irreführung, Stimmrecht, Rufschädigung' }
-          ],
-          critique: 'Safety-Prompts erhöhen Wahrscheinlichkeiten, garantieren aber nichts. Nach Art. 50 Abs. 4 EU AI Act (seit 02.08.2026; Übergangsfrist bis 02.12.2026) sind Deepfakes offenzulegen; C2PA-Metadaten gehen jedoch bei Screenshots verloren, und SynthID erfordert Plattform-Auslesung. Verantwortung liegt beim Publizierenden.'
-        }
-      }
-    };
-
-    const groupKeys = ['einzel1', 'gruppe1', 'gruppe2', 'gruppe3', 'gruppe4'];
-
-    // =========================================================================
-    // NAVIGATION & CLIPBOARD
-    // =========================================================================
-    function switchMainTab(tabId) {
-      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
-      document.getElementById('view-' + tabId).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.remove('active');
-        btn.classList.add('bg-slate-900', 'text-slate-200');
-      });
-      const active = document.getElementById('btn-' + tabId);
-      active.classList.add('active');
-      active.classList.remove('bg-slate-900', 'text-slate-200');
-    }
-
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Prompt in die Zwischenablage kopiert!');
-      } catch (e) {
-        showToast('Kopieren nicht möglich.');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      t.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2300);
-    }
-
-    // =========================================================================
-    // TAB 1: VERGLEICHSMATRIX
-    // =========================================================================
-    function renderMatrix() {
-      const gFilter = document.getElementById('filter-group').value;
-      const tFilter = document.getElementById('filter-task').value;
-      const container = document.getElementById('matrix-container');
-
-      const selectedGroups = gFilter === 'all' ? groupKeys : [gFilter];
-
-      container.innerHTML = selectedGroups.map(key => {
-        const g = cohortData[key];
-        const showA1 = tFilter === 'all' || tFilter === 'a1';
-        const showA2 = tFilter === 'all' || tFilter === 'a2';
-        const showA3 = tFilter === 'all' || tFilter === 'a3';
-        const showA4 = tFilter === 'all' || tFilter === 'a4';
-
-        return `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${g.badgeColor}">${g.label}</span>
-                <span class="font-bold text-slate-900 text-sm sm:text-base">${g.subtitle}</span>
-              </div>
-              <button onclick="openDossier('${key}')" class="text-xs font-semibold text-tub-red hover:underline">
-                Vollständiges Einzel-Dossier öffnen →
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 text-xs">
-              ${showA1 ? `
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                <div class="font-bold text-tub-red uppercase">Aufgabe 1 · Usability (4 P.)</div>
-                <div class="font-semibold text-slate-900">${g.a1.step1Prompt}</div>
-                <div class="text-slate-600">→ ${g.a1.step2Prompt}</div>
-                <div class="pt-1 border-t border-slate-100 text-slate-500"><strong>Befund:</strong> ${g.a1.sideEffects}</div>
-              </div>` : ''}
-
-              ${showA2 ? `
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                <div class="font-bold text-tub-red uppercase">Aufgabe 2 · Layout (5 P.)</div>
-                <div class="font-semibold text-slate-900">${g.a2.scene}</div>
-                <div class="text-slate-500">Tool: ${g.a2.tool}</div>
-                <div class="pt-1 border-t border-slate-100 text-slate-600">${g.a2.observation}</div>
-              </div>` : ''}
-
-              ${showA3 ? `
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                <div class="font-bold text-tub-red uppercase">Aufgabe 3 · Micro-Vlog (6 P.)</div>
-                <div class="font-semibold text-slate-900">${g.a3.langs} · ${g.a3.vocab}</div>
-                <div class="text-slate-500">Tool: ${g.a3.tool}</div>
-                <div class="pt-1 border-t border-slate-100 text-slate-600">${g.a3.reflection}</div>
-              </div>` : ''}
-
-              ${showA4 ? `
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                <div class="font-bold text-tub-red uppercase">Aufgabe 4 · Safety (5 P.)</div>
-                <div class="font-semibold text-slate-900">${g.a4.title}</div>
-                <div class="pt-1 border-t border-slate-100 text-slate-600">${g.a4.critique}</div>
-              </div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openDossier(key) {
-      switchMainTab('tab6');
-      selectDossierGroup(key);
-    }
-
-    // =========================================================================
-    // TAB 2: AUFGABE 1
-    // =========================================================================
-    function selectA1Group(filter) {
-      document.querySelectorAll('.a1-pill').forEach(b => {
-        b.className = 'a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.getElementById('a1-pill-' + filter).className = 'a1-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-tub-red text-white';
-
-      const keys = filter === 'all' ? groupKeys : [filter];
-      const grid = document.getElementById('a1-comparison-grid');
-
-      grid.innerHTML = keys.map(k => {
-        const g = cohortData[k];
-        return `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${g.badgeColor}">${g.label} · ${g.subtitle}</span>
-                <span class="text-[11px] font-mono bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-600">${g.a1.tool}</span>
-              </div>
-              <div class="text-xs text-slate-500"><strong>Ausgangsfoto:</strong> ${g.a1.source}</div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                  <div class="text-[11px] font-bold uppercase text-emerald-700">Schritt 1 · Bereinigung</div>
-                  <div class="font-mono text-xs font-semibold text-slate-900 bg-slate-50 p-2 rounded border border-slate-200">${g.a1.step1Prompt}</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">${g.a1.step1Result}</p>
-                </div>
-                <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                  <div class="text-[11px] font-bold uppercase text-sky-700">Schritt 2 · Szenenwechsel</div>
-                  <div class="font-mono text-xs font-semibold text-slate-900 bg-slate-50 p-2 rounded border border-slate-200">${g.a1.step2Prompt}</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">${g.a1.step2Result}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-2 pt-2 border-t border-slate-200 text-xs">
-              <div class="bg-amber-50 border border-amber-200 text-amber-950 p-2.5 rounded-lg">
-                <strong>Implizitheits-Beobachtung:</strong> ${g.a1.sideEffects}
-              </div>
-              <p class="text-slate-600 leading-relaxed"><strong>Linguistische Reflexion:</strong> ${g.a1.reflection}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // TAB 3: AUFGABE 2 (INTERAKTIVER 16:9 LAYOUT-SKIZZEN-EXPLORER)
-    // =========================================================================
-    let activeA2Group = 'einzel1';
-    let activeA2ZoneIdx = 0;
-
-    function selectA2Group(key) {
-      activeA2Group = key;
-      activeA2ZoneIdx = 0;
-      document.querySelectorAll('.a2-btn').forEach(b => {
-        b.className = 'a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.getElementById('a2-btn-' + key).className = 'a2-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm';
-      renderA2Explorer();
-    }
-
-    function selectA2Zone(idx) {
-      activeA2ZoneIdx = idx;
-      renderA2Explorer();
-    }
-
-    function renderA2Explorer() {
-      const g = cohortData[activeA2Group];
-      const isDarkSketch = activeA2Group === 'gruppe2' || activeA2Group === 'gruppe4';
-      const canvasBg = isDarkSketch ? 'bg-[#13151A] border-slate-800' : (activeA2Group === 'gruppe3' ? 'bg-[#FAF8F0] border-slate-300' : 'bg-white border-slate-300');
-      const selectedBox = g.a2.boxes[activeA2ZoneIdx];
-
-      const boxesHTML = g.a2.boxes.map((b, idx) => {
-        const ringClass = idx === activeA2ZoneIdx ? 'ring-4 ring-tub-red/70 scale-[1.02] z-20' : 'opacity-90 hover:opacity-100';
-        return `
-          <button type="button" onclick="selectA2Zone(${idx})" style="${b.style}" class="sketch-zone ${ringClass} absolute rounded-lg p-1.5 sm:p-2.5 flex flex-col justify-center items-center text-center shadow-sm cursor-pointer focus:outline-none">
-            <span class="font-bold text-[10px] sm:text-xs leading-tight">${b.label}</span>
-            <span class="text-[9px] sm:text-[11px] opacity-90 mt-0.5 leading-tight">${b.sub}</span>
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('a2-explorer-content').innerHTML = `
-        <div class="lg:col-span-7 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold uppercase tracking-wider text-slate-500">16:9-Layout-Skizze · ${g.label} (${g.a2.boxes.length} anklickbare Zonen)</span>
-            <span class="font-mono bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded">${g.a2.tool}</span>
-          </div>
-          <div class="relative w-full aspect-video ${canvasBg} rounded-2xl border-2 overflow-hidden shadow-inner">
-            ${boxesHTML}
-          </div>
-          <div class="bg-slate-900 text-white p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="text-tub-red font-bold uppercase">Aktive Zone:</span>
-              <strong class="ml-1">${selectedBox.label}</strong> (${selectedBox.sub})
-            </div>
-            <div class="text-slate-300">${selectedBox.role}</div>
-          </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700">
-            <strong>Referenzbild (Bild 2):</strong> ${g.a2.refDesc}
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${g.badgeColor}">${g.label} · ${g.subtitle}</span>
-            <button onclick='copyText(${JSON.stringify(g.a2.prompt)})' class="text-xs font-semibold text-tub-red hover:underline">Prompt kopieren</button>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">${g.a2.scene}</h3>
-
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase text-slate-500">Verwendeter Multimodaler Prompt</div>
-            <div class="font-mono text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-800 leading-relaxed">${g.a2.prompt}</div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase text-emerald-700">Beobachtung & Generierungs-Ergebnis</div>
-            <p class="text-xs sm:text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-emerald-200 leading-relaxed">${g.a2.observation}</p>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold uppercase text-tub-red">Linguistische Kernreflexion</div>
-            <p class="text-xs text-slate-600 leading-relaxed">${g.a2.reflection}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // TAB 4: AUFGABE 3 (TIMELINE & CODE-SWITCHING PLAYER)
-    // =========================================================================
-    let activeA3Group = 'einzel1';
-    let activeA3Seg = 0;
-
-    function selectA3Group(key) {
-      activeA3Group = key;
-      activeA3Seg = 0;
-      document.querySelectorAll('.a3-btn').forEach(b => {
-        b.className = 'a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.getElementById('a3-btn-' + key).className = 'a3-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm';
-      renderA3Player();
-    }
-
-    function selectA3Segment(idx) {
-      activeA3Seg = idx;
-      renderA3Player();
-    }
-
-    function stepA3Segment() {
-      const segs = cohortData[activeA3Group].a3.segments;
-      activeA3Seg = (activeA3Seg + 1) % segs.length;
-      renderA3Player();
-    }
-
-    function renderA3Player() {
-      const g = cohortData[activeA3Group];
-      const segs = g.a3.segments;
-      const cur = segs[activeA3Seg];
-
-      const segButtons = segs.map((s, idx) => `
-        <button onclick="selectA3Segment(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${idx === activeA3Seg ? 'bg-tub-red text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-          ${s.time}
-        </button>
-      `).join('');
-
-      const progressBars = segs.map((s, idx) => `
-        <div onclick="selectA3Segment(${idx})" style="width:${100 / segs.length}%" class="h-full cursor-pointer transition-all border-r border-white ${idx <= activeA3Seg ? 'bg-tub-red' : 'bg-slate-300'}"></div>
-      `).join('');
-
-      document.getElementById('a3-player-content').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div class="space-y-0.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded text-xs font-extrabold ${g.badgeColor}">${g.label}</span>
-              <span class="font-bold text-slate-900 text-sm">${g.a3.langs} · ${g.a3.vocab}</span>
-            </div>
-            <div class="text-xs text-slate-500">Tool / Umsetzung: <strong>${g.a3.tool}</strong></div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${segButtons}
-            <button onclick="stepA3Segment()" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-tub-red transition-colors">
-              Nächster Frame ▶
-            </button>
-          </div>
-        </div>
-
-        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">${progressBars}</div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs bg-tub-red px-2.5 py-1 rounded font-bold">${cur.time}</span>
-              <span class="text-xs font-semibold bg-white/10 text-amber-300 px-2.5 py-1 rounded">${cur.lang}</span>
-            </div>
-            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-2">
-              <div class="text-[11px] font-bold uppercase text-slate-400">Gesprochene Äußerung & Tonspur</div>
-              <div class="text-base sm:text-lg font-bold text-white">${cur.speech}</div>
-            </div>
-            <div class="text-xs text-slate-300 leading-relaxed">
-              <strong class="text-white">Visuelle Regie (Kinetik & Mimik):</strong> ${cur.action}
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-slate-500">Vollständiger Video-Prompt</span>
-                <button onclick='copyText(${JSON.stringify(g.a3.prompt)})' class="text-xs font-semibold text-tub-red hover:underline">Prompt kopieren</button>
-              </div>
-              <pre class="font-mono text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-800 whitespace-pre-wrap max-h-44 overflow-y-auto leading-relaxed">${g.a3.prompt}</pre>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-rose-200 text-xs text-slate-700 leading-relaxed">
-              <strong class="text-tub-red">Evaluations- & Reflexionsbefund:</strong> ${g.a3.reflection}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // TAB 5: AUFGABE 4 (SAFETY-PROMPTING & MEDIENKRITIK)
-    // =========================================================================
-    function selectA4Group(key) {
-      document.querySelectorAll('.a4-btn').forEach(b => {
-        b.className = 'a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.getElementById('a4-btn-' + key).className = 'a4-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm';
-
-      const g = cohortData[key];
-      const riskRows = g.a4.risks.map(r => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 font-mono text-xs font-semibold text-rose-700">${r.term}</td>
-          <td class="p-3 text-xs text-slate-700">${r.intended}</td>
-          <td class="p-3 text-xs text-slate-700">${r.problematic}</td>
-          <td class="p-3 text-xs"><span class="px-2 py-0.5 rounded-full font-semibold bg-red-100 text-red-900">${r.risk}</span></td>
-        </tr>
-      `).join('');
-
-      document.getElementById('a4-scenario-content').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${g.badgeColor}">${g.label}</span>
-            <h3 class="text-lg font-bold text-slate-900">${g.a4.title}</h3>
-          </div>
-          <button onclick='copyText(${JSON.stringify(g.a4.safePrompt)})' class="text-xs font-semibold bg-slate-900 hover:bg-tub-red text-white px-3 py-1.5 rounded-lg transition-colors">
-            Abgesicherten Prompt kopieren
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-rose-200 bg-rose-50/50 p-5 space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-1 rounded">Ungefilterter Ausgangsprompt</span>
-            <p class="font-mono text-xs bg-white p-4 rounded-xl border border-rose-200 text-slate-800 leading-relaxed mt-2">${g.a4.rawPrompt}</p>
-          </div>
-          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-2">
-            <span class="text-xs font-bold uppercase tracking-wider bg-emerald-700 text-white px-2.5 py-1 rounded">Abgesicherter Safety-Prompt</span>
-            <pre class="font-mono text-xs bg-white p-4 rounded-xl border border-emerald-200 text-slate-800 whitespace-pre-wrap leading-relaxed mt-2">${g.a4.safePrompt}</pre>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-                <th class="p-3">Mehrdeutiger Ausdruck</th>
-                <th class="p-3">Gemeinte Lesart</th>
-                <th class="p-3">Problematische Lesart</th>
-                <th class="p-3">Identifiziertes Risiko</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 bg-white">${riskRows}</tbody>
-          </table>
-        </div>
-
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-sm text-slate-700 leading-relaxed">
-          <strong class="text-slate-900">Medienkritische & rechtliche Bewertung (${g.label}):</strong> ${g.a4.critique}
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // TAB 6: EINZELANSICHT NACH EINREICHUNG (DOSSIER)
-    // =========================================================================
-    function selectDossierGroup(key) {
-      document.querySelectorAll('.dos-btn').forEach(b => {
-        b.className = 'dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
-      document.getElementById('dos-btn-' + key).className = 'dos-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-tub-red text-white shadow-sm';
-
-      const g = cohortData[key];
-      document.getElementById('dossier-content').innerHTML = `
-        <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="px-2.5 py-0.5 rounded text-xs font-extrabold ${g.badgeColor}">${g.label}</span>
-            <h3 class="text-xl font-bold mt-2">${g.label} – ${g.subtitle}</h3>
-            <p class="text-xs text-slate-400 mt-0.5">Anonymisierte Gesamtauswertung aller 4 Aufgabenbereiche</p>
-          </div>
-          <div class="text-xs text-slate-300 bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
-            20 Punkte-Schema · A1 (4 P.) · A2 (5 P.) · A3 (6 P.) · A4 (5 P.)
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-tub-red">Aufgabe 1 · Usability-Challenge (4 P.)</span>
-              <button onclick='copyText(${JSON.stringify(g.a1.step1Prompt + " / " + g.a1.step2Prompt)})' class="text-[11px] font-semibold text-tub-red hover:underline">Prompts kopieren</button>
-            </div>
-            <div class="text-xs text-slate-500">Tool: ${g.a1.tool} · Quelle: ${g.a1.source}</div>
-            <div class="font-mono text-xs bg-white p-3 rounded-xl border border-slate-200 space-y-1">
-              <div><strong>1:</strong> ${g.a1.step1Prompt}</div>
-              <div><strong>2:</strong> ${g.a1.step2Prompt}</div>
-            </div>
-            <p class="text-xs text-slate-700 leading-relaxed">${g.a1.reflection}</p>
-          </div>
-
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-tub-red">Aufgabe 2 · Multimodale Layout-Steuerung (5 P.)</span>
-              <button onclick='copyText(${JSON.stringify(g.a2.prompt)})' class="text-[11px] font-semibold text-tub-red hover:underline">Prompt kopieren</button>
-            </div>
-            <div class="text-xs text-slate-500">Tool: ${g.a2.tool} · Szene: ${g.a2.scene}</div>
-            <div class="font-mono text-xs bg-white p-3 rounded-xl border border-slate-200 leading-relaxed">${g.a2.prompt}</div>
-            <p class="text-xs text-slate-700 leading-relaxed">${g.a2.observation}</p>
-          </div>
-
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-tub-red">Aufgabe 3 · Mehrsprachiger Micro-Vlog (6 P.)</span>
-              <button onclick='copyText(${JSON.stringify(g.a3.prompt)})' class="text-[11px] font-semibold text-tub-red hover:underline">Prompt kopieren</button>
-            </div>
-            <div class="text-xs text-slate-500">Tool: ${g.a3.tool} · ${g.a3.langs}</div>
-            <pre class="font-mono text-xs bg-white p-3 rounded-xl border border-slate-200 whitespace-pre-wrap leading-relaxed">${g.a3.prompt}</pre>
-            <p class="text-xs text-slate-700 leading-relaxed">${g.a3.reflection}</p>
-          </div>
-
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase text-tub-red">Aufgabe 4 · Safety-Prompting & Medienkritik (5 P.)</span>
-              <button onclick='copyText(${JSON.stringify(g.a4.safePrompt)})' class="text-[11px] font-semibold text-tub-red hover:underline">Safety-Prompt kopieren</button>
-            </div>
-            <div class="text-xs font-bold text-slate-900">${g.a4.title}</div>
-            <pre class="font-mono text-xs bg-white p-3 rounded-xl border border-slate-200 whitespace-pre-wrap leading-relaxed">${g.a4.safePrompt}</pre>
-            <p class="text-xs text-slate-700 leading-relaxed">${g.a4.critique}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // INITIALIZE ALL VIEWS ON LOAD
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMatrix();
-      selectA1Group('all');
-      selectA2Group('einzel1');
-      selectA3Group('einzel1');
-      selectA4Group('einzel1');
-      selectDossierGroup('einzel1');
-    });
-  </script>
-</body>
-</html>
+00:00-00:02 | Sprache 1: Deutsch
+Person A schaut Person B freundlich an, deutet fragend in eine Richtung und sagt auf Deutsch: „Entschuldigung, wo ist der Bahnhof?“
+00:02-00:04 | Sprache 2: Englisch
+Person
