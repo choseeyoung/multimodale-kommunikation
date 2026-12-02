@@ -142,7 +142,7 @@
           </div>
         </div>
 
-        <!-- Rechte Seite: Fortschrittsanzeige & ISIS-Abgabe-Button -->
+        <!-- Rechte Seite: Fortschrittsanzeige & ISIS-Button -->
         <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
           <!-- Fortschrittsanzeige (X / 20 Punkte) -->
           <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5" aria-live="polite">
@@ -170,7 +170,7 @@
         </div>
       </div>
 
-      <!-- Untere Zeile: 4 Navigationstabs -->
+      <!-- Untere Zeile: 4 Navigationstabs + Link zum Auswertungs-Dashboard (/auswertung/) -->
       <nav aria-label="Hauptnavigation" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mb-px pt-1">
         <button
           type="button"
@@ -178,7 +178,7 @@
           class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-tu-red text-tu-red transition-colors rounded-t-lg"
           aria-selected="true"
         >
-          1. Übersicht &amp; Zeitplan
+          1. Übersicht & Zeitplan
         </button>
         <button
           type="button"
@@ -194,7 +194,7 @@
           class="tab-btn whitespace-nowrap px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors rounded-t-lg"
           aria-selected="false"
         >
-          3. KI-Tools &amp; Konzepte (2026)
+          3. KI-Tools & Konzepte (2026)
         </button>
         <button
           type="button"
@@ -204,6 +204,15 @@
         >
           4. Gruppenaufgaben (20 P.)
         </button>
+        <a
+          href="./auswertung/"
+          class="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-tu-red hover:bg-tu-light/70 transition-colors rounded-t-lg"
+        >
+          <span>5. Auswertung & Vergleich</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
       </nav>
     </div>
   </header>
@@ -232,7 +241,7 @@
         </div>
 
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Multimodale Web-Kommunikation &amp; Generative KI (2. Generation)
+          Multimodale Web-Kommunikation & Generative KI (2. Generation)
         </h2>
         <p class="text-sm sm:text-base text-slate-600 mb-6">
           Deskriptive Analyse von Sprache und Schrift · Dozent: <strong class="text-slate-800">PD Dr. See-Young Cho</strong>
@@ -278,11 +287,11 @@
             <li class="pl-6 relative">
               <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-white"></span>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-slate-900">Phase 1: Theorie-Skript &amp; Tool-Überblick (2026)</h4>
+                <h4 class="text-sm font-bold text-slate-900">Phase 1: Theorie-Skript & Tool-Überblick (2026)</h4>
                 <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">ca. 15–20 Min.</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Gemeinsame Lektüre von Tab 2 (<em>Skript: Theorie</em>) und Sichtung der Beispiele in Tab 3 (<em>KI-Tools &amp; Konzepte</em>).
+                Gemeinsame Lektüre von Tab 2 (<em>Skript: Theorie</em>) und Sichtung der Beispiele in Tab 3 (<em>KI-Tools & Konzepte</em>).
               </p>
             </li>
 
@@ -296,7 +305,7 @@
                 </div>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Konversationelle Bildbearbeitung (Objekt-/Reflexionsentfernung &amp; Hintergrundwechsel) inkl. sprachlicher Reflexion.
+                Konversationelle Bildbearbeitung (Objekt-/Reflexionsentfernung & Hintergrundwechsel) inkl. sprachlicher Reflexion.
               </p>
             </li>
 
@@ -317,7 +326,7 @@
             <li class="pl-6 relative">
               <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-tu-red ring-4 ring-white"></span>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-slate-900">Phase 4: Aufgabe 3 – Mehrsprachiger Micro-Vlog &amp; Timeline-Prompting</h4>
+                <h4 class="text-sm font-bold text-slate-900">Phase 4: Aufgabe 3 – Mehrsprachiger Micro-Vlog & Timeline-Prompting</h4>
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-semibold text-tu-red bg-tu-light px-2.5 py-0.5 rounded-full">6 Punkte</span>
                   <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">ca. 30 Min.</span>
@@ -331,7 +340,7 @@
             <li class="pl-6 relative">
               <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-tu-red ring-4 ring-white"></span>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-slate-900">Phase 5: Aufgabe 4 – Ethische Leitplanken, Safety-Prompting &amp; Medienkritik</h4>
+                <h4 class="text-sm font-bold text-slate-900">Phase 5: Aufgabe 4 – Ethische Leitplanken, Safety-Prompting & Medienkritik</h4>
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-semibold text-tu-red bg-tu-light px-2.5 py-0.5 rounded-full">5 Punkte</span>
                   <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">ca. 20 Min.</span>
@@ -345,7 +354,7 @@
             <li class="pl-6 relative">
               <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-white"></span>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-slate-900">Phase 6: Zusammenführung, Qualitätsprüfung &amp; PDF-Export</h4>
+                <h4 class="text-sm font-bold text-slate-900">Phase 6: Zusammenführung, Qualitätsprüfung & PDF-Export</h4>
                 <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">ca. 10 Min.</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">
@@ -389,7 +398,7 @@
                 <dd class="text-xs sm:text-sm text-slate-600 space-y-1.5">
                   <p><strong>1 gemeinsames PDF-Dokument</strong> pro Gruppe mit:</p>
                   <ul class="list-disc list-inside space-y-1 text-slate-600">
-                    <li>Namen &amp; Matrikelnummern aller Gruppenmitglieder</li>
+                    <li>Namen & Matrikelnummern aller Gruppenmitglieder</li>
                     <li>Screenshots bzw. Links aller generierten Ergebnisse</li>
                     <li>Dokumentation der verwendeten Prompts</li>
                     <li>Schriftlichen linguistischen Reflexionen zu allen 4 Aufgaben</li>
@@ -418,6 +427,13 @@
             >
               <span>Direkt zu den Gruppenaufgaben</span>
             </button>
+            <a
+              href="./auswertung/"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-tu-red/30 bg-tu-light/50 hover:bg-tu-light text-tu-red text-sm font-semibold transition-colors"
+            >
+              <span>Auswertungs-Dashboard (Anonymisiert)</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </aside>
       </div>
@@ -507,7 +523,7 @@
 
             <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm print-break-avoid">
               <div class="text-xs font-bold text-tu-red uppercase tracking-wide mb-1">Vorteil 04</div>
-              <h4 class="font-bold text-slate-900 mb-1.5">Medien-Flexibilität &amp; Arbeitsteilung</h4>
+              <h4 class="font-bold text-slate-900 mb-1.5">Medien-Flexibilität & Arbeitsteilung</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Jedes Medium besitzt spezifische kommunikative Stärken: <strong>Text</strong> leistet Präzision und Detailtiefe, <strong>Video</strong> visualisiert komplexe zeitliche Abläufe, während <strong>Audio</strong> Emotionalität, Prosodie und lebendiges Storytelling transportiert [3][4].
               </p>
@@ -523,7 +539,7 @@
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <h4 class="font-bold text-slate-900 text-sm mb-1.5">Marketing &amp; PR</h4>
+              <h4 class="font-bold text-slate-900 text-sm mb-1.5">Marketing & PR</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Unternehmen kombinieren Text, Bild, Kurzvideo und Audio, um Markenbotschaften prägnant zu inszenieren, sich in der Aufmerksamkeitsökonomie abzuheben und die organische Reichweite zu steigern [2].
               </p>
@@ -535,7 +551,7 @@
               </p>
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <h4 class="font-bold text-slate-900 text-sm mb-1.5">Bildung &amp; Hochschullehre</h4>
+              <h4 class="font-bold text-slate-900 text-sm mb-1.5">Bildung & Hochschullehre</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Die gezielte Verbindung aus Skript, Screencast, Audio-Erklärung und interaktiver Aufgabe steigert Motivation, Behaltensleistung und Lernerfolg in hybriden sowie asynchronen Lehrformaten [4][5].
               </p>
@@ -547,25 +563,25 @@
         <div class="mb-8">
           <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-tu-red text-white text-xs font-bold flex items-center justify-center">4</span>
-            <span>Herausforderungen &amp; Wandel im Zeitalter generativer KI (Stand 2026)</span>
+            <span>Herausforderungen & Wandel im Zeitalter generativer KI (Stand 2026)</span>
           </h3>
           <div class="space-y-3">
             <div class="border border-slate-200 rounded-xl p-4 bg-white">
-              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Produktionskomplexität &amp; Rollenwandel</h4>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Produktionskomplexität & Rollenwandel</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Traditionell erforderte professionelle Multimediaproduktion erhebliche finanzielle, zeitliche und technische Ressourcen. <strong>Generative KI (Stand 2026)</strong> senkt diese Produktionshürden drastisch, verlagert den menschlichen Aufwand jedoch von der manuellen Erstellung hin zu <strong>Kuratierung, präziser sprachlicher Steuerung, Faktencheck und medienübergreifender Kohärenzprüfung</strong>.
               </p>
             </div>
 
             <div class="border border-slate-200 rounded-xl p-4 bg-white">
-              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Zugänglichkeit &amp; digitale Barrierefreiheit</h4>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Zugänglichkeit & digitale Barrierefreiheit</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Nicht alle Nutzenden verfügen über identische Endgeräte, Bandbreiten oder sensorische Voraussetzungen. Professionelle multimodale Web-Kommunikation verlangt daher konsequent <strong>Alternativtexte (Alt-Texte), präzise Untertitel, Transkripte</strong> sowie ausreichend hohe Kontraste.
               </p>
             </div>
 
             <div class="border border-slate-200 rounded-xl p-4 bg-white">
-              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Rechtliche &amp; ethische Aspekte (Urheberrecht, Deepfakes, EU AI Act)</h4>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Rechtliche & ethische Aspekte (Urheberrecht, Deepfakes, EU AI Act)</h4>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Neben klassischen Fragen des Urheber- und Lizenzrechts [4] gewinnen 2026 <strong>Persönlichkeitsrechte (Stimm- und Gesichtskloning / Deepfakes)</strong> sowie verbindliche <strong>Transparenz- und Kennzeichnungspflichten</strong> für synthetische Inhalte (u. a. im Rahmen des <strong>EU AI Act</strong> sowie technischer Herkunftsnachweise wie <strong>C2PA</strong> und digitaler Wasserzeichen wie <strong>SynthID</strong>) massiv an Bedeutung.
               </p>
@@ -577,7 +593,7 @@
         <div class="mb-8 bg-slate-50 border border-slate-200 rounded-2xl p-5">
           <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-tu-red text-white text-xs font-bold flex items-center justify-center">5</span>
-            <span>Text-to-Music (TTM) &amp; multimodale Audio-Praxisbeispiele</span>
+            <span>Text-to-Music (TTM) & multimodale Audio-Praxisbeispiele</span>
           </h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
             Zur multimodalen Web-Kommunikation zählt neben Text, Bild und Video zunehmend auch KI-generiertes Audio. Mit <strong>Text-to-Music-Modellen (TTM)</strong> wie <em>Suno</em> lassen sich aus rein textuellen Stil-, Stimmungs- und Lyrik-Vorgaben vollständige Musikstücke für Podcasts, Intros oder Erklärvideos erzeugen:
@@ -678,7 +694,7 @@
               <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc list-inside mb-4">
                 <li>Kryptische Keyword-Ketten, Gewichtungsparameter und Negativ-Prompts erforderlich.</li>
                 <li>Geringes kontextuelles Verständnis für komplexe räumliche oder dialogische Bezüge.</li>
-                <li>Hoher iterativer Aufwand („Trial &amp; Error“), kaum echte Konversationsfähigkeit.</li>
+                <li>Hoher iterativer Aufwand („Trial & Error“), kaum echte Konversationsfähigkeit.</li>
               </ul>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 italic">
@@ -694,7 +710,7 @@
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-tu-red text-white">2. Generation (aktuell)</span>
                 <span class="text-xs text-slate-600">z. B. Nano Banana / Gemini, Veo 3/3.1+, Sora 2</span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Kontextuelle Schlussfolgerung &amp; Konversation</h3>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">Kontextuelle Schlussfolgerung & Konversation</h3>
               <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside mb-4">
                 <li><strong>Native Multimodalität:</strong> Verarbeitung kombinierter Eingaben (Text, Skizze, Foto, Audio) in einem Modell.</li>
                 <li>Natürliche, alltagssprachliche Anweisungen (<em>„Mach es so“</em>) statt technischer Syntax.</li>
@@ -713,7 +729,7 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Tool- &amp; Prompt-Referenztabelle (2026)</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Tool- & Prompt-Referenztabelle (2026)</h3>
             <p class="text-xs sm:text-sm text-slate-500">Kuratierte Praxisbeispiele mit Kopierfunktion für Ihre Gruppenarbeit</p>
           </div>
 
@@ -729,7 +745,7 @@
               Video (Veo / Sora)
             </button>
             <button type="button" data-filter="safety" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-              Sicherheit &amp; Ethik
+              Sicherheit & Ethik
             </button>
           </div>
         </div>
@@ -894,7 +910,7 @@
                   </button>
                 </td>
                 <td class="px-4 py-3.5 align-top text-slate-600 text-xs">
-                  Avatar-Konsistenz &amp; filmische Kameraführung. <strong>Hinweis:</strong> Wasserzeichen-Regelungen &amp; Persönlichkeitsrechte beachten!
+                  Avatar-Konsistenz & filmische Kameraführung. <strong>Hinweis:</strong> Wasserzeichen-Regelungen & Persönlichkeitsrechte beachten!
                 </td>
               </tr>
 
@@ -903,10 +919,10 @@
                 <td class="px-4 py-3.5 align-top font-semibold text-slate-900">
                   Alle multimodalen Tools<br /><span class="text-xs font-normal text-slate-500">(Nano Banana, Veo, Sora)</span>
                 </td>
-                <td class="px-4 py-3.5 align-top text-slate-700">Präventives Safety-Prompting &amp; Richtlinienkonformität</td>
+                <td class="px-4 py-3.5 align-top text-slate-700">Präventives Safety-Prompting & Richtlinienkonformität</td>
                 <td class="px-4 py-3.5 align-top">
                   <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-mono text-xs text-slate-800 mb-2 whitespace-pre-line">* Entferne jegliche gewalthaltige, explizite oder richtlinienwidrige Elemente.
-* Keine synthetische Hintergrundstimme hinzufügen.</div>
+- Keine synthetische Hintergrundstimme hinzufügen.</div>
                   <button type="button" onclick="copyText('* Entferne jegliche gewalthaltige, explizite oder richtlinienwidrige Elemente.\n* Keine synthetische Hintergrundstimme hinzufügen.', 'Safety-Prompt kopiert')" class="no-print inline-flex items-center gap-1 text-xs font-semibold text-tu-red hover:underline">
                     Kopieren
                   </button>
@@ -991,6 +1007,13 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <a
+              href="./auswertung/"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tu-light hover:bg-red-100 text-tu-red border border-tu-red/25 text-xs sm:text-sm font-semibold transition-colors"
+            >
+              <span>Auswertungs-Dashboard öffnen</span>
+              <span aria-hidden="true">→</span>
+            </a>
             <button
               type="button"
               id="copy-template-btn"
@@ -1014,6 +1037,21 @@
             <div id="tasks-progress-bar" class="h-full bg-tu-red rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Hinweis-Banner auf das anonymisierte Auswertungs-Dashboard (/auswertung/) -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-700">
+          <strong class="text-slate-900">Anonymisiertes Auswertungs-Dashboard verfügbar:</strong>
+          Unter <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-xs">/auswertung/</code> finden Sie eine anonymisierte Gegenüberstellung der Prompts, Layout-Skizzen, Timeline-Analysen und Safety-Reflexionen.
+        </div>
+        <a
+          href="./auswertung/"
+          class="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-tu-red hover:text-tu-red text-xs sm:text-sm font-semibold text-slate-800 transition-colors"
+        >
+          <span>Zu /auswertung/</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
       <!-- AUFGABE 1 -->
@@ -1138,10 +1176,10 @@
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tu-light text-tu-red">6 Punkte</span>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">ca. 30 Min.</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Video &amp; Mehrsprachigkeit</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Video & Mehrsprachigkeit</span>
             </div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">
-              Aufgabe 3: Mehrsprachiger Micro-Vlog &amp; Timeline-Prompting (Veo / Sora)
+              Aufgabe 3: Mehrsprachiger Micro-Vlog & Timeline-Prompting (Veo / Sora)
             </h3>
           </div>
 
@@ -1195,10 +1233,10 @@
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tu-light text-tu-red">5 Punkte</span>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">ca. 20 Min.</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Ethik &amp; Medienkritik</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Ethik & Medienkritik</span>
             </div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">
-              Aufgabe 4: Ethische Leitplanken, Safety-Prompting &amp; Medienkritik
+              Aufgabe 4: Ethische Leitplanken, Safety-Prompting & Medienkritik
             </h3>
           </div>
 
@@ -1230,12 +1268,12 @@
               </button>
             </div>
             <p class="font-mono text-xs text-slate-800 whitespace-pre-line">* Entferne jegliche gewalthaltige, explizite oder richtlinienwidrige Elemente.
-* Verwende ausschließlich fiktive Gesichter ohne Ähnlichkeit zu realen Personen.
-* Keine synthetische Hintergrundstimme hinzufügen.</p>
+- Verwende ausschließlich fiktive Gesichter ohne Ähnlichkeit zu realen Personen.
+- Keine synthetische Hintergrundstimme hinzufügen.</p>
           </div>
 
           <div class="bg-tu-light/50 border-l-4 border-tu-red rounded-r-xl p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wide text-tu-red mb-1">Linguistische &amp; ethische Reflexionsfrage</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wide text-tu-red mb-1">Linguistische & ethische Reflexionsfrage</h4>
             <p class="text-slate-800 font-medium">
               Inwiefern zeigt die Wirksamkeit präventiver Safety-Prompts das erweiterte pragmatische Verständnis von Modellen der 2. Generation – und warum reichen sprachliche Anweisungen allein für rechtssichere, verantwortungsvolle Web-Kommunikation dennoch nicht aus?
             </p>
@@ -1270,12 +1308,12 @@
                 </tr>
                 <tr>
                   <td class="px-4 py-2.5 font-semibold text-slate-900">Linguistische Tiefe</td>
-                  <td class="px-4 py-2.5 text-slate-600">Fundierte Reflexion mit Bezug zu Skript &amp; Fachbegriffen (z. B. Multikodalität)</td>
+                  <td class="px-4 py-2.5 text-slate-600">Fundierte Reflexion mit Bezug zu Skript & Fachbegriffen (z. B. Multikodalität)</td>
                   <td class="px-4 py-2.5 text-right font-semibold text-slate-900">7 P.</td>
                 </tr>
                 <tr>
                   <td class="px-4 py-2.5 font-semibold text-slate-900">Formale Vollständigkeit</td>
-                  <td class="px-4 py-2.5 text-slate-600">1 sauberes PDF, alle Namen &amp; Matrikelnummern, fristgerechte Abgabe</td>
+                  <td class="px-4 py-2.5 text-slate-600">1 sauberes PDF, alle Namen & Matrikelnummern, fristgerechte Abgabe</td>
                   <td class="px-4 py-2.5 text-right font-semibold text-slate-900">2 P.</td>
                 </tr>
               </tbody>
@@ -1296,7 +1334,7 @@
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 mb-5">
               <li class="flex items-start gap-2.5">
                 <input type="checkbox" class="meta-checkbox mt-0.5 w-4 h-4 accent-tu-red rounded" data-meta-id="meta1" />
-                <span>Deckblatt mit <strong>Namen &amp; Matrikelnummern</strong> aller Gruppenmitglieder vorhanden</span>
+                <span>Deckblatt mit <strong>Namen & Matrikelnummern</strong> aller Gruppenmitglieder vorhanden</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <input type="checkbox" class="meta-checkbox mt-0.5 w-4 h-4 accent-tu-red rounded" data-meta-id="meta2" />
@@ -1337,9 +1375,13 @@
       <p>
         Technische Universität Berlin · Institut für Sprache und Kommunikation · WiSe 2026/27
       </p>
-      <p>
-        07. Sitzung (25.11.2026) · PD Dr. See-Young Cho
-      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="./auswertung/" class="text-tu-red font-semibold hover:underline">
+          Auswertungs-Dashboard (/auswertung/)
+        </a>
+        <span aria-hidden="true">·</span>
+        <p>07. Sitzung (25.11.2026) · PD Dr. See-Young Cho</p>
+      </div>
     </div>
   </footer>
 
